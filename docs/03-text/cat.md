@@ -52,8 +52,8 @@ cat -n notes.txt
 ```
 
 ```text
-     1\tfirst line
-     2\tsecond line
+     1	first line
+     2	second line
 ```
 
 `-b` numbers only lines that contain something. The two flags give the same

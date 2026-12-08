@@ -88,12 +88,12 @@ The total line appears only when there is more than one file.
 ### 5. Bytes against characters
 
 ```sh
-printf 'caf\u00e9\n' > accent.txt
+printf 'café\n' > accent.txt
 wc -c accent.txt
 wc -m accent.txt
 ```
 
-The `\u00e9` takes two bytes in UTF-8, so `-c` reports one more than `-m`. If you are
+The `é` takes two bytes in UTF-8, so `-c` reports one more than `-m`. If you are
 checking a limit that is measured in bytes, such as an HTTP header or a database
 column, `-c` is the number that matters.
 
