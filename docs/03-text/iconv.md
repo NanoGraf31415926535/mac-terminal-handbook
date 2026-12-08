@@ -43,10 +43,10 @@ name, so use the part before the slashes in `-f` and `-t`.
 ### 2. UTF-8 to ASCII, and what happens to accents
 
 ```sh
-printf 'caf\u00e9\n' | iconv -f UTF-8 -t ASCII
+printf 'café\n' | iconv -f UTF-8 -t ASCII
 ```
 
-This fails, because ASCII has no way to write `\u00e9`. The error message names the
+This fails, because ASCII has no way to write `é`. The error message names the
 position and says something like `illegal byte sequence` or that it cannot
 convert the character. Some of the output may already have been written before
 the failure, which is why the exit code matters as much as the text.
@@ -54,7 +54,7 @@ the failure, which is why the exit code matters as much as the text.
 If dropping the accent is acceptable, ask for that explicitly:
 
 ```sh
-printf 'caf\u00e9\n' | iconv -f UTF-8 -t ASCII -c
+printf 'café\n' | iconv -f UTF-8 -t ASCII -c
 ```
 
 ```text
@@ -62,7 +62,7 @@ caf
 ```
 
 `-c` drops the character that cannot be converted. It does not transliterate it,
-so `caf\u00e9` becomes `caf` and not `cafe`. That is a data loss, and it should be a
+so `café` becomes `caf` and not `cafe`. That is a data loss, and it should be a
 conscious choice.
 
 ### 3. Convert a Latin-1 file to UTF-8
@@ -73,10 +73,10 @@ iconv -f ISO-8859-1 -t UTF-8 latin1.txt
 ```
 
 ```text
-caf\u00e9
+café
 ```
 
-The byte `\351` is `\u00e9` in ISO-8859-1 and invalid on its own in UTF-8, so the
+The byte `\351` is `é` in ISO-8859-1 and invalid on its own in UTF-8, so the
 source encoding has to be right. If you guess UTF-8 here, `iconv` stops with an
 error rather than guessing for you.
 
@@ -119,7 +119,7 @@ optional suffixes:
 The `//TRANSLIT` and `//IGNORE` suffixes are documented by GNU libiconv and by
 glibc. Whether the iconv that ships with macOS supports them depends on the
 build, and on macOS 14 this is unverified. Test with
-`printf 'caf\u00e9\n' | iconv -f UTF-8 -t ASCII//TRANSLIT` and see whether you get
+`printf 'café\n' | iconv -f UTF-8 -t ASCII//TRANSLIT` and see whether you get
 `cafe` or an error. If it fails, use `-c` or a small `sed` replacement instead.
 
 ### zsh versus bash
