@@ -36,7 +36,7 @@ version. `nano --version` prints the version and the options your build has.
 | `Ctrl+K` | Cut the current line, or the marked region. |
 | `Ctrl+U` | Paste the last cut text. |
 | `Ctrl+W` | Search. `Alt+W` repeats the search. |
-| `Ctrl+\\` | Search and replace. |
+| `Ctrl+\` | Search and replace. |
 | `Ctrl+G` | Help. |
 | `Ctrl+C` | Show the cursor position: line, column and character. |
 | `Ctrl+_` | Go to a line and column. |
