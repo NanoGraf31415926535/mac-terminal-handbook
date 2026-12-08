@@ -29,6 +29,16 @@ large folders, and [tmutil](07-disk/tmutil.md) `listlocalsnapshots` for the spac
 that snapshots hold. Do not start with a delete: read the space first, then the
 folder, then the file.
 
-The scenarios page will be written when the categories it depends on exist.
-Until then this list is the honest state of it: every recipe above can be done
-with the pages that are finished, and none of them is written as a scenario yet.
+Two more jobs are covered by the pages that now exist:
+
+- Moving text between Terminal and another application: copy with
+  [pbcopy](09-macos-tools/pbcopy.md), edit, and read it back with
+  [pbpaste](09-macos-tools/pbpaste.md). This needs a desktop session.
+- Finding out why a Mac will not sleep: [pmset](09-macos-tools/pmset.md) `-g
+  assertions` lists what is holding it awake, and
+  [caffeinate](09-macos-tools/caffeinate.md) explains the temporary case.
+
+The rest of the scenarios page will be written when the categories it depends
+on exist. Until then this list is the honest state of it: every recipe above can
+be done with the pages that are finished, and none of them is written as a
+scenario yet.

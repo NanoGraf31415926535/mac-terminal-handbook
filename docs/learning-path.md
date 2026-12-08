@@ -28,6 +28,17 @@ week needs.
    [packages cheatsheet](cheatsheets/08-packages.md). The order that works is
    the command line tools first, Homebrew second, and a virtual environment or
    a project folder before the first install of a language package.
+9. [macOS tools](09-macos-tools/README.md), then the
+   [macOS tools cheatsheet](cheatsheets/09-macos-tools.md). Read `defaults` and
+   `plutil` first: they are the two tools for settings, and the safe half of each
+   page is reading. Leave `pmset`, `softwareupdate` and `mas` until you have a
+   reason to change the machine or install an application.
+10. [Shell](10-shell/README.md), then the
+    [shell cheatsheet](cheatsheets/10-shell.md). Start with quoting and
+    redirection, because most broken commands are one of those two. Startup
+    files come last, after you have run the patterns by hand.
+
+Categories 11 to 14 are not written yet, so the path stops here for now.
 
 Do the examples yourself in a scratch directory rather than only reading them.
 That is where the commands stick.
