@@ -113,9 +113,10 @@ command with thousands of arguments would exceed the system limit.
   replaced argument to 255 bytes.
 - `-0` works the same on both, and is the portable answer to spaces in names.
 - GNU adds `-d` for an arbitrary delimiter and `-r` to skip running the command
-  when the input is empty. The Apple build has neither. Note that both versions
-  run the command once, with no arguments, when the input is empty; `echo` then
-  prints a blank line, and a command that needs at least one argument may fail.
+  when the input is empty. The Apple build has neither. Empty input itself is
+  not portable: BSD `xargs` runs the command zero times, while GNU runs it once
+  with no arguments unless you pass `-r`. Test the empty case before a pipeline
+  depends on it.
 - The maximum command line length is set by the system and is large on both, so
   running into it usually means a very large tree rather than a normal one.
 
@@ -144,9 +145,9 @@ command with thousands of arguments would exceed the system limit.
   `-J`. `-J` alone still passes the whole batch in one command, and a tool such
   as `mv` then reads the batch as source and target, which silently moves things
   in the wrong direction.
-- `xargs` runs the command even when the input is empty, unless you are on a GNU
-  system and pass `-r`. A command that deletes based on its arguments can then
-  behave unexpectedly.
+- Empty input is not portable. BSD `xargs` runs nothing, while GNU runs the
+  command once with no arguments unless you pass `-r`. A command that deletes
+  based on its arguments can then behave unexpectedly.
 - `-t` is the safe way to see the exact command lines that will run. Use it while
   building a pipeline, then remove it.
 
