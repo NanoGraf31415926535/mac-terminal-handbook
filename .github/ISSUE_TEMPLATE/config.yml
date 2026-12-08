@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Read the contributing guide first
+    url: https://github.com/NanoGraf31415926535/mac-terminal-handbook/blob/main/CONTRIBUTING.md
+    about: Style rules, the page template, and how to run the checks.

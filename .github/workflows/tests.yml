@@ -1,0 +1,21 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Run the test scripts
+        run: bash scripts/run-all-tests.sh
+
+      - name: Check style
+        run: bash scripts/check-style.sh
+
+      - name: Check links
+        run: bash scripts/check-links.sh

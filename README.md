@@ -1,0 +1,253 @@
+# The macOS Terminal Handbook
+
+A reference of the commands people use in Terminal on macOS: what each one does,
+how it is called, the flags worth knowing, worked examples, and the places where
+macOS differs from Linux. It is written for someone who has just opened Terminal
+for the first time, and for developers who know the basics and want one place to
+check the details.
+
+Every command page has the same seven sections, so you always know where to
+look. Every destructive example runs only inside a temporary directory, and the
+page says so.
+
+## What the examples were checked against
+
+- macOS 14 (Sonoma) and later, with zsh as the login shell.
+- Apple silicon and Intel Macs. Where behaviour differs between them, the page
+  says so.
+- The tools that ship with macOS, plus Homebrew only where a page says so.
+
+The pages are written from the macOS man pages, `--help` output, and the
+documented behaviour of these tools. Anything that could not be confirmed on a
+real Mac is marked unverified on the page, and everything that cannot run in CI
+is listed in [manual checks](docs/manual-checks.md). If you find a page that is
+wrong for your macOS version, an issue with the version and the output is the
+most useful report you can send.
+
+## How to read this repo
+
+1. New to the terminal? Read [learning path](docs/learning-path.md) after you
+   have looked at the first two categories. It puts the pages in an order that
+   builds up.
+2. Looking for one command? Use the table of contents below, or the
+   [alphabetical index](docs/index.md).
+3. Coming from Linux? Read [BSD versus GNU](docs/bsd-vs-gnu.md) first. Several
+   flags you know will not work, and a few will do something different.
+4. Not sure whether a page applies to your shell? Read
+   [bash versus zsh](docs/bash-vs-zsh.md). macOS has used zsh by default since
+   Catalina, but plenty of guides still assume bash.
+5. Want a task rather than a command? [Scenarios](docs/scenarios.md) collects
+   recipes such as freeing disk space and finding what is using a port.
+6. Short on time? The [cheatsheets](docs/cheatsheets/README.md) are one page per
+   category.
+
+Each command page follows the same order: name and one line description,
+syntax, common flags, at least three examples from basic to advanced,
+variations between macOS and GNU/Linux and between zsh and bash, common mistakes
+and safety warnings, and related commands.
+
+## Table of contents
+
+### 1. Navigation
+
+[Category index](docs/01-navigation/README.md) and
+[cheatsheet](docs/cheatsheets/01-navigation.md)
+
+[cd](docs/01-navigation/cd.md),
+[pwd](docs/01-navigation/pwd.md),
+[ls](docs/01-navigation/ls.md),
+[tree](docs/01-navigation/tree.md),
+[open](docs/01-navigation/open.md),
+[pushd, popd and dirs](docs/01-navigation/pushd-popd-dirs.md),
+[realpath](docs/01-navigation/realpath.md),
+[basename](docs/01-navigation/basename.md),
+[dirname](docs/01-navigation/dirname.md),
+[file](docs/01-navigation/file.md),
+[stat](docs/01-navigation/stat.md)
+
+### 2. Files
+
+[Category index](docs/02-files/README.md) and
+[cheatsheet](docs/cheatsheets/02-files.md)
+
+[cp](docs/02-files/cp.md),
+[mv](docs/02-files/mv.md),
+[rm](docs/02-files/rm.md),
+[mkdir](docs/02-files/mkdir.md),
+[rmdir](docs/02-files/rmdir.md),
+[ln](docs/02-files/ln.md),
+[touch](docs/02-files/touch.md),
+[chmod](docs/02-files/chmod.md),
+[chown](docs/02-files/chown.md),
+[chgrp](docs/02-files/chgrp.md),
+[xattr](docs/02-files/xattr.md),
+[rsync](docs/02-files/rsync.md)
+
+### 3. Text
+
+[Category index](docs/03-text/README.md) and
+[cheatsheet](docs/cheatsheets/03-text.md)
+
+[cat](docs/03-text/cat.md),
+[less](docs/03-text/less.md),
+[head](docs/03-text/head.md),
+[tail](docs/03-text/tail.md),
+[wc](docs/03-text/wc.md),
+[nano](docs/03-text/nano.md),
+[vim](docs/03-text/vim.md),
+[sed](docs/03-text/sed.md),
+[awk](docs/03-text/awk.md),
+[sort](docs/03-text/sort.md),
+[uniq](docs/03-text/uniq.md),
+[cut](docs/03-text/cut.md),
+[tr](docs/03-text/tr.md),
+[diff](docs/03-text/diff.md),
+[tee](docs/03-text/tee.md),
+[iconv](docs/03-text/iconv.md)
+
+### 4. Search
+
+[Category index](docs/04-search/README.md) and
+[cheatsheet](docs/cheatsheets/04-search.md)
+
+[grep](docs/04-search/grep.md),
+[find](docs/04-search/find.md),
+[xargs](docs/04-search/xargs.md),
+[mdfind](docs/04-search/mdfind.md),
+[mdls](docs/04-search/mdls.md),
+[mdutil](docs/04-search/mdutil.md),
+[which](docs/04-search/which.md),
+[type](docs/04-search/type.md),
+[whereis](docs/04-search/whereis.md),
+[apropos](docs/04-search/apropos.md),
+[man](docs/04-search/man.md)
+
+### 5. System
+
+[Category index](docs/05-system/README.md)
+
+Planned pages: ps, top, kill, killall, pgrep, pkill, launchctl, sw_vers, uname,
+system_profiler, uptime, whoami, id, env, printenv, date, cal, history, jobs,
+fg and bg, time.
+
+### 6. Networking
+
+[Category index](docs/06-networking/README.md)
+
+Planned pages: curl, ping, traceroute, dig, host, nslookup, whois, ifconfig,
+networksetup, netstat, lsof, nc, ssh, scp, sftp, tcpdump, nettop, scutil.
+
+### 7. Disk
+
+[Category index](docs/07-disk/README.md)
+
+Planned pages: df, du, diskutil, hdiutil, mount, umount, tmutil.
+
+### 8. Packages
+
+[Category index](docs/08-packages/README.md)
+
+Planned pages: brew, xcode-select, pip3, npm, python3-venv.
+
+### 9. macOS tools
+
+[Category index](docs/09-macos-tools/README.md)
+
+Planned pages: defaults, plutil, pbcopy, pbpaste, say, sips, qlmanage,
+screencapture, caffeinate, softwareupdate, pmset, spctl, osascript, mas,
+textutil, security.
+
+### 10. Shell
+
+[Category index](docs/10-shell/README.md)
+
+Planned pages: pipes and redirection, wildcards, command substitution, aliases,
+environment and PATH, dotfiles, zsh versus bash, chsh, background jobs.
+
+### 11. Security
+
+[Category index](docs/11-security/README.md)
+
+Planned pages: sudo, codesign, csrutil, tccutil, Gatekeeper and quarantine,
+setuid and sticky bits, ssh keys.
+
+### 12. Archives
+
+[Category index](docs/12-archives/README.md)
+
+Planned pages: tar, zip, unzip, gzip, bzip2, ditto, shasum, md5.
+
+### 13. Git
+
+[Category index](docs/13-git/README.md)
+
+Planned pages: git init and clone, git add, git commit, git status and diff,
+git log, git branch, git switch and checkout, git remote, git fetch, pull and
+push, git stash, git reset and revert, git config and aliases, gitignore.
+
+### 14. Scripting
+
+[Category index](docs/14-scripting/README.md)
+
+Planned pages: shebang, variables, loops, conditionals, functions, arguments,
+exit codes, strict mode, traps, reading input.
+
+### Reference pages
+
+- [Alphabetical index](docs/index.md)
+- [Learning path](docs/learning-path.md)
+- [Scenarios](docs/scenarios.md)
+- [BSD versus GNU](docs/bsd-vs-gnu.md)
+- [bash versus zsh](docs/bash-vs-zsh.md)
+- [Glossary](docs/glossary.md)
+- [Manual checks](docs/manual-checks.md)
+- [Cheatsheets](docs/cheatsheets/README.md)
+
+## How to run the tests
+
+The test scripts exercise the non destructive examples on the machine you run
+them on and print one pass, fail or skip line per check. macOS only checks are
+skipped with a message when they run on Linux; things that need a human are
+listed in [manual checks](docs/manual-checks.md) rather than skipped quietly.
+
+```sh
+git clone https://github.com/NanoGraf31415926535/mac-terminal-handbook.git
+cd mac-terminal-handbook
+bash scripts/run-all-tests.sh
+```
+
+The runner keeps going after a failing script and exits non zero if anything
+failed. Two checkers run as well, locally and in CI:
+
+```sh
+bash scripts/check-style.sh   # emojis, dashes, marketing words
+bash scripts/check-links.sh   # relative links and heading anchors
+```
+
+Continuous integration runs all three on a `macos-latest` runner for every push
+and pull request. See [.github/workflows/tests.yml](.github/workflows/tests.yml).
+
+## Known limitations
+
+- Examples were written for macOS 14 and later with zsh. Older releases differ
+  in places, and the pages call those out only where they are known.
+- Tools installed with Homebrew, such as GNU versions of `sed` or `grep`, behave
+  differently from the versions Apple ships. Each page describes the Apple
+  version.
+- Much of macOS specific behaviour cannot be exercised on a Linux build machine
+  or without a signed in desktop session. Those checks are marked unverified on
+  the page and listed in [manual checks](docs/manual-checks.md).
+- The handbook covers the commands in the table of contents. Categories 5 to 14
+  are not written yet.
+- Terminal output can differ with the macOS version, the terminal application,
+  and locale settings, especially for messages that are translated.
+
+## Contributing
+
+Corrections and new pages are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md)
+and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) first. The short version is: no
+emojis, no dashes of the long kind, and check your examples on a real Mac.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
