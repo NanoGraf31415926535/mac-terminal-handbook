@@ -2,7 +2,8 @@
 
 Edit a text file in the terminal with a small, menu driven editor.
 
-**Checked on:** macOS 14 with zsh. Behaviour that could not be verified is marked unverified and listed in [manual checks](../manual-checks.md).
+**Checked on:** macOS 14 with zsh. Behaviour that could not be verified is
+marked unverified and listed in [manual checks](../manual-checks.md).
 
 ## Syntax
 
@@ -25,7 +26,8 @@ bottom two lines list the keys, with `^` meaning the `Ctrl` key.
 | `-l` | Show line numbers. Newer nano builds only, unverified on older macOS releases. |
 
 Whether `-l` and the long forms such as `--linenumbers` exist depends on the nano
-version. `nano --version` prints the version and the options your build has.
+version. `nano --version` prints the version and the features that build was
+compiled with.
 
 ## Keys worth knowing
 
