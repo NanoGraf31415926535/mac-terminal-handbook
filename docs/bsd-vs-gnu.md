@@ -82,9 +82,9 @@ sed -i.bak 's/old/new/' notes.txt
 
 BSD sed also uses `-E` for extended regular expressions, where older GNU sed uses
 `-r`. Both accept `-E` on current releases. BSD sed has no `-z`, so it cannot
-work on null separated records. BSD sed does not accept multiple commands after a
-single `-e` in the way some GNU examples assume, so use one `-e` per command when
-you are unsure:
+work on null separated records. Multiple commands work in both, separated by a
+semicolon or by one `-e` per command. One `-e` per command is the clearest form
+when a script has to run on both:
 
 ```sh
 sed -E -e 's/a/b/' -e 's/c/d/' notes.txt
