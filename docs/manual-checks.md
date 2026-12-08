@@ -96,19 +96,20 @@ correcting.
 | [Job control and background processes](10-shell/job-control.md) | `Ctrl+Z`, `bg`, `fg`, `disown`, and the `SIGHUP` when a Terminal window closes | The keys and the signal to a closing window need an interactive session and a real Mac |
 | [Shell startup files](10-shell/startup-files.md) | The order a fresh macOS 14 login shell reads, and the contents of `/etc/zprofile` | Needs a login session and the system files of a real Mac |
 | [History and completion](10-shell/history-and-completion.md) | `Ctrl+R`, the Tab completion after `compinit`, and the default `HISTSIZE` and `SAVEHIST` values | Interactive keys and completion need a Terminal window, and the defaults come from the system files |
+| [sudo](11-security/sudo.md) | The password prompt, the `sudo -l` output, the cached timestamp and the timeout | Needs an administrator password and a person at the keyboard |
+| [codesign](11-security/codesign.md) | Signing a test binary with a Developer ID, verifying it, and an ad hoc signature | Needs a signing identity in the keychain |
+| [csrutil](11-security/csrutil.md) | `status`, then `disable` and `enable` in Recovery mode on Apple silicon and on Intel | Requires Recovery mode and a restart |
+| [tccutil](11-security/tccutil.md) | Resetting one service and the `All` form, and the prompt the app gets next | Changes the privacy database and needs a person to answer the prompts |
+| [Gatekeeper and quarantine](11-security/gatekeeper-and-quarantine.md) | The first run dialog for a real download, the Open Anyway path, and the fields in the flag | Needs a real browser download and a desktop session |
+| [setuid and sticky bits](11-security/setuid-and-sticky-bits.md) | That the kernel ignores setuid on a script, and a sticky folder used by two accounts | Needs a second user account and a real Mac |
+| [ssh keys](11-security/ssh-keys.md) | A key with a passphrase, `ssh-copy-id` to a real server, and the keychain agent | Needs a passphrase prompt, a remote account and a signed in keychain |
+| [tar](12-archives/tar.md), [zip](12-archives/zip.md), [unzip](12-archives/unzip.md), [gzip](12-archives/gzip.md), [bzip2](12-archives/bzip2.md), [ditto](12-archives/ditto.md) | Round tripping an archive made with Finder, including the metadata and the `._` files | The archive contents and metadata come from real files |
+| [shasum](12-archives/shasum.md), [md5](12-archives/md5.md) | Comparing a real download with a value a vendor published | Depends on the vendor page and on a real download |
 
-## Checks for pages that are not written yet
+## Checks for categories 13 and 14
 
-These are listed now so the list stays in one place as the handbook grows.
-
-| Page | What a person should check | Why it cannot run in CI |
-| --- | --- | --- |
-| codesign | Signing and verifying a test binary | Needs a signing identity in the keychain |
-| csrutil | Reading and changing SIP status | Requires Recovery mode and a restart |
-| tccutil | Resetting a privacy permission | Changes the privacy database |
-| sudo | The password prompt and the timeout | Needs an administrator password and a person |
-| ssh keys | Adding a key to the agent and to a server | Needs a real key and a remote account |
-| gzip, bzip2, tar, zip, ditto | Round tripping a real archive with Finder | The archive contents and metadata come from real files |
+Git and scripting have no pages yet, so there is nothing to list here. When
+those categories are written, their manual checks join the table above.
 
 ## Reporting a failed manual check
 
