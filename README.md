@@ -175,15 +175,27 @@ and safety warnings, and related commands.
 
 ### 7. Disk
 
-[Category index](docs/07-disk/README.md)
+[Category index](docs/07-disk/README.md) and
+[cheatsheet](docs/cheatsheets/07-disk.md)
 
-Planned pages: df, du, diskutil, hdiutil, mount, umount, tmutil.
+[df](docs/07-disk/df.md),
+[du](docs/07-disk/du.md),
+[diskutil](docs/07-disk/diskutil.md),
+[hdiutil](docs/07-disk/hdiutil.md),
+[mount](docs/07-disk/mount.md),
+[umount](docs/07-disk/umount.md),
+[tmutil](docs/07-disk/tmutil.md)
 
 ### 8. Packages
 
-[Category index](docs/08-packages/README.md)
+[Category index](docs/08-packages/README.md) and
+[cheatsheet](docs/cheatsheets/08-packages.md)
 
-Planned pages: brew, xcode-select, pip3, npm, python3-venv.
+[brew](docs/08-packages/brew.md),
+[xcode-select](docs/08-packages/xcode-select.md),
+[pip3](docs/08-packages/pip3.md),
+[npm](docs/08-packages/npm.md),
+[python3 -m venv](docs/08-packages/python3-venv.md)
 
 ### 9. macOS tools
 
@@ -273,7 +285,7 @@ and pull request. See [.github/workflows/tests.yml](.github/workflows/tests.yml)
 - Much of macOS specific behaviour cannot be exercised on a Linux build machine
   or without a signed in desktop session. Those checks are marked unverified on
   the page and listed in [manual checks](docs/manual-checks.md).
-- The handbook covers the commands in the table of contents. Categories 7 to 14
+- The handbook covers the commands in the table of contents. Categories 9 to 14
   are not written yet.
 - Terminal output can differ with the macOS version, the terminal application,
   and locale settings, especially for messages that are translated.
