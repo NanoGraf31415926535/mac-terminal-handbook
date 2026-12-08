@@ -236,16 +236,30 @@ and safety warnings, and related commands.
 
 ### 11. Security
 
-[Category index](docs/11-security/README.md)
+[Category index](docs/11-security/README.md) and
+[cheatsheet](docs/cheatsheets/11-security.md)
 
-Planned pages: sudo, codesign, csrutil, tccutil, Gatekeeper and quarantine,
-setuid and sticky bits, ssh keys.
+[sudo](docs/11-security/sudo.md),
+[codesign](docs/11-security/codesign.md),
+[csrutil](docs/11-security/csrutil.md),
+[tccutil](docs/11-security/tccutil.md),
+[Gatekeeper and quarantine](docs/11-security/gatekeeper-and-quarantine.md),
+[setuid and sticky bits](docs/11-security/setuid-and-sticky-bits.md),
+[ssh keys](docs/11-security/ssh-keys.md)
 
 ### 12. Archives
 
-[Category index](docs/12-archives/README.md)
+[Category index](docs/12-archives/README.md) and
+[cheatsheet](docs/cheatsheets/12-archives.md)
 
-Planned pages: tar, zip, unzip, gzip, bzip2, ditto, shasum, md5.
+[tar](docs/12-archives/tar.md),
+[zip](docs/12-archives/zip.md),
+[unzip](docs/12-archives/unzip.md),
+[gzip](docs/12-archives/gzip.md),
+[bzip2](docs/12-archives/bzip2.md),
+[ditto](docs/12-archives/ditto.md),
+[shasum](docs/12-archives/shasum.md),
+[md5](docs/12-archives/md5.md)
 
 ### 13. Git
 
@@ -307,8 +321,8 @@ and pull request. See [.github/workflows/tests.yml](.github/workflows/tests.yml)
 - Much of macOS specific behaviour cannot be exercised on a Linux build machine
   or without a signed in desktop session. Those checks are marked unverified on
   the page and listed in [manual checks](docs/manual-checks.md).
-- The handbook covers the commands in the table of contents. Categories 11 to 14
-  are not written yet.
+- The handbook covers the commands in the table of contents. Categories 13 and
+  14 are not written yet.
 - Terminal output can differ with the macOS version, the terminal application,
   and locale settings, especially for messages that are translated.
 

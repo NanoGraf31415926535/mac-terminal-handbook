@@ -37,8 +37,18 @@ week needs.
     [shell cheatsheet](cheatsheets/10-shell.md). Start with quoting and
     redirection, because most broken commands are one of those two. Startup
     files come last, after you have run the patterns by hand.
+11. [Security](11-security/README.md), then the
+    [security cheatsheet](cheatsheets/11-security.md). Read `sudo` first, then
+    the Gatekeeper and quarantine page. Leave `csrutil` and `tccutil` until a
+    real problem sends you to them: both change something that protects the Mac,
+    and neither is a first week command.
+12. [Archives](12-archives/README.md), then the
+    [archives cheatsheet](cheatsheets/12-archives.md). Start with `tar` and
+    `unzip`, and learn the habit of listing before extracting. Then read
+    `shasum -a 256`, which is the one command here that checks a download you
+    cannot see.
 
-Categories 11 to 14 are not written yet, so the path stops here for now.
+Categories 13 and 14 are not written yet, so the path stops here for now.
 
 Do the examples yourself in a scratch directory rather than only reading them.
 That is where the commands stick.
