@@ -18,3 +18,5 @@ if require_command "host reports a version" host; then
   check_contains "host -V names the program" "$got" "host"
 fi
 skip "host lookups (need a live DNS server, checked by hand)"
+
+# nslookup placeholder
