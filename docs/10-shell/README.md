@@ -60,5 +60,5 @@ bash. The pages here say which shell they mean at each step.
 - [Shell cheatsheet](../cheatsheets/10-shell.md) for the one screen version.
 - [Manual checks](../manual-checks.md) for the checks that need a person.
 - Previous category: [macOS tools](../09-macos-tools/README.md).
-- Next category: [Security](../11-security/README.md), which is not written yet.
+- Next category: [Security](../11-security/README.md).
 - Back to the [handbook index](../../README.md).
