@@ -127,16 +127,17 @@ are in the extras:
 - `-newermt` and the date based tests differ in the accepted date formats. Use
   `-newer reference-file` when you need something portable.
 
-`xargs` differs in two useful flags. BSD xargs uses `-J` to replace a string in
-the middle of a command, where GNU uses `-I`. BSD xargs uses `-0` for null
-separated input, as does GNU. GNU adds `-d` for an arbitrary delimiter, which BSD
-does not have.
+`xargs` differs in two useful flags. BSD xargs uses `-J` to place the input
+where a distinct marker argument stands, while GNU uses `-I` to replace the
+marker inside the arguments and run the command once per line. BSD xargs uses
+`-0` for null separated input, as does GNU. GNU adds `-d` for an arbitrary
+delimiter, which BSD does not have.
 
 ```sh
 # Both: handle file names with spaces or newlines
 find . -name '*.log' -print0 | xargs -0 wc -l
 
-# BSD: put each path in the middle of the command
+# BSD: place the whole list at the marker in one command
 find . -name '*.jpg' -print0 | xargs -0 -J % sips -g pixelWidth %
 
 # GNU: the same idea
@@ -196,12 +197,11 @@ macOS ships bsdtar, which reads and writes the common formats and accepts most o
 the flags people use: `-c`, `-x`, `-t`, `-z`, `-j`, `-f`, `-v`, `-C`,
 `--exclude` and `--strip-components`. GNU tar adds options such as
 `--transform` and different compression defaults. Archives made by either one
-unpack on the other for the usual cases.
+unpacks on the other for the usual cases.
 
 `tar --version` says which one you have.
 
 ## readlink and realpath
-
 GNU `readlink -f` resolves a path through every symlink. macOS has `readlink`, but
 whether it accepts `-f` depends on the release: recent versions do, older ones do
 not. `realpath` is present on some recent releases and missing on others. Neither
