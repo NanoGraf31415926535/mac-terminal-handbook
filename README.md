@@ -124,18 +124,54 @@ and safety warnings, and related commands.
 
 ### 5. System
 
-[Category index](docs/05-system/README.md)
+[Category index](docs/05-system/README.md) and
+[cheatsheet](docs/cheatsheets/05-system.md)
 
-Planned pages: ps, top, kill, killall, pgrep, pkill, launchctl, sw_vers, uname,
-system_profiler, uptime, whoami, id, env, printenv, date, cal, history, jobs,
-fg and bg, time.
+[ps](docs/05-system/ps.md),
+[top](docs/05-system/top.md),
+[kill](docs/05-system/kill.md),
+[killall](docs/05-system/killall.md),
+[pgrep](docs/05-system/pgrep.md),
+[pkill](docs/05-system/pkill.md),
+[launchctl](docs/05-system/launchctl.md),
+[sw_vers](docs/05-system/sw_vers.md),
+[uname](docs/05-system/uname.md),
+[system_profiler](docs/05-system/system_profiler.md),
+[uptime](docs/05-system/uptime.md),
+[whoami](docs/05-system/whoami.md),
+[id](docs/05-system/id.md),
+[env](docs/05-system/env.md),
+[printenv](docs/05-system/printenv.md),
+[date](docs/05-system/date.md),
+[cal](docs/05-system/cal.md),
+[history](docs/05-system/history.md),
+[jobs](docs/05-system/jobs.md),
+[fg and bg](docs/05-system/fg-bg.md),
+[time](docs/05-system/time.md)
 
 ### 6. Networking
 
-[Category index](docs/06-networking/README.md)
+[Category index](docs/06-networking/README.md) and
+[cheatsheet](docs/cheatsheets/06-networking.md)
 
-Planned pages: curl, ping, traceroute, dig, host, nslookup, whois, ifconfig,
-networksetup, netstat, lsof, nc, ssh, scp, sftp, tcpdump, nettop, scutil.
+[curl](docs/06-networking/curl.md),
+[ping](docs/06-networking/ping.md),
+[traceroute](docs/06-networking/traceroute.md),
+[dig](docs/06-networking/dig.md),
+[host](docs/06-networking/host.md),
+[nslookup](docs/06-networking/nslookup.md),
+[whois](docs/06-networking/whois.md),
+[ifconfig](docs/06-networking/ifconfig.md),
+[networksetup](docs/06-networking/networksetup.md),
+[netstat](docs/06-networking/netstat.md),
+[lsof](docs/06-networking/lsof.md),
+[nc](docs/06-networking/nc.md),
+[ssh](docs/06-networking/ssh.md),
+[scp](docs/06-networking/scp.md),
+[sftp](docs/06-networking/sftp.md),
+[tcpdump](docs/06-networking/tcpdump.md),
+[nettop](docs/06-networking/nettop.md),
+[scutil](docs/06-networking/scutil.md)
 
 ### 7. Disk
 
@@ -237,7 +273,7 @@ and pull request. See [.github/workflows/tests.yml](.github/workflows/tests.yml)
 - Much of macOS specific behaviour cannot be exercised on a Linux build machine
   or without a signed in desktop session. Those checks are marked unverified on
   the page and listed in [manual checks](docs/manual-checks.md).
-- The handbook covers the commands in the table of contents. Categories 5 to 14
+- The handbook covers the commands in the table of contents. Categories 7 to 14
   are not written yet.
 - Terminal output can differ with the macOS version, the terminal application,
   and locale settings, especially for messages that are translated.
