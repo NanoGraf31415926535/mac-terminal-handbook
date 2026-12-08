@@ -17,6 +17,10 @@ week needs.
 3. [Text](03-text/README.md), then the [text cheatsheet](cheatsheets/03-text.md).
 4. [Search](04-search/README.md), then the
    [search cheatsheet](cheatsheets/04-search.md).
+5. [System](05-system/README.md), then the
+   [system cheatsheet](cheatsheets/05-system.md).
+6. [Networking](06-networking/README.md), then the
+   [networking cheatsheet](cheatsheets/06-networking.md).
 
 Do the examples yourself in a scratch directory rather than only reading them.
 That is where the commands stick.

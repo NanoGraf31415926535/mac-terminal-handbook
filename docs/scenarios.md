@@ -7,7 +7,7 @@ finding large files, and cleaning up a project directory.
 
 ## What exists today
 
-Most of the commands those recipes need live in categories that are not written
+Some of the commands those recipes need live in categories that are not written
 yet. The pieces that are written can already do part of the work:
 
 - Finding large files under a directory: [find](04-search/find.md) with `-size`,
@@ -19,10 +19,9 @@ yet. The pieces that are written can already do part of the work:
   [xargs](04-search/xargs.md) page before running it on real files.
 - Checking what a directory is using: `du -sh` is the command, and its page is
   planned in the disk category.
-- Finding the process on a port: `lsof -i :3000` and `ps` are planned in the
-  networking and system categories, and [grep](04-search/grep.md) is the tool
-  that filters their output.
+- Finding the process on a port: [lsof](06-networking/lsof.md) `-i :3000` and
+  [ps](05-system/ps.md), with [grep](04-search/grep.md) to filter the output.
 
 The scenarios page will be written when the categories it depends on exist. Until
-then this list is the honest state of it: two of the five recipes can be done
+then this list is the honest state of it: three of the five recipes can be done
 with the pages that are finished, and the rest cannot.

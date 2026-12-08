@@ -44,6 +44,22 @@ correcting.
 | [apropos](04-search/apropos.md) | That the whatis database is populated on a fresh install | Depends on which man pages are installed |
 | [man](04-search/man.md) | Reading pages for tools that come with Xcode or Command Line Tools | Those pages are absent until the developer tools are installed |
 | [whereis](04-search/whereis.md) | The exact output for a command that is in several places | Output format changed between macOS releases |
+| [top](05-system/top.md), [history](05-system/history.md), [jobs](05-system/jobs.md), [fg and bg](05-system/fg-bg.md) | The interactive display and the job control keys in zsh and bash | Full screen or interactive shell programs cannot be driven reliably from a script |
+| [kill](05-system/kill.md), [killall](05-system/killall.md), [pkill](05-system/pkill.md) | Signalling a process owned by another user, and the `killall -s` dry run | Needs another user's process or `sudo` |
+| [launchctl](05-system/launchctl.md) | Loading, restarting and unloading a user agent | Changes running services |
+| [system_profiler](05-system/system_profiler.md) | That `-json` and the full report work on your release | Slow, and `-json` availability depends on the release |
+| [date](05-system/date.md) | That `-v` arithmetic and `-j -f` parsing match your release | The flags and the accepted input are release dependent |
+| [ifconfig](06-networking/ifconfig.md) | Changing an address and taking an interface down and up | Needs `sudo` and cuts connectivity |
+| [networksetup](06-networking/networksetup.md) | Reading and setting DNS, and the Wi-Fi commands on your release | Needs administrator rights and changes connectivity |
+| [netstat](06-networking/netstat.md) | That TCP statistics need `sudo` | The counters are zero without root |
+| [lsof](06-networking/lsof.md) | Reading another user's processes and files in protected folders | Needs `sudo` or Full Disk Access |
+| [nc](06-networking/nc.md) | Listening and scanning on a real network | Needs a network and a free port |
+| [ssh](06-networking/ssh.md), [scp](06-networking/scp.md), [sftp](06-networking/sftp.md) | Connecting and transferring to a real host | Needs a remote machine and credentials |
+| [tcpdump](06-networking/tcpdump.md) | Capturing on a real interface | Needs `sudo` or BPF access |
+| [nettop](06-networking/nettop.md) | The interactive view and the per process figures | Interactive, and needs a signed in session |
+| [scutil](06-networking/scutil.md) | The `--dns` output and `--set` on your release | `--set` needs `sudo` and changes system state |
+| [ping](06-networking/ping.md), [traceroute](06-networking/traceroute.md), [dig](06-networking/dig.md), [host](06-networking/host.md), [nslookup](06-networking/nslookup.md), [whois](06-networking/whois.md) | Results against the live network | Network access differs by machine and is not deterministic |
+| [curl](06-networking/curl.md) | Requests, redirects and HTTP errors against a real server | Needs a live network |
 
 ## Checks for pages that are not written yet
 
@@ -66,17 +82,11 @@ These are listed now so the list stays in one place as the handbook grows.
 | tccutil | Resetting a privacy permission | Changes the privacy database |
 | security | Reading and writing keychain items | Prompts for keychain access |
 | mas | Installing from the App Store | Needs a signed in Apple ID |
-| networksetup | Changing network settings | Needs administrator rights and changes connectivity |
-| tcpdump | Capturing packets | Needs sudo and a network interface with traffic |
-| nettop | The interactive process and network view | Interactive, and needs a desktop session |
 | diskutil erase | Erasing a volume | Destroys data |
 | hdiutil attach | Attaching a disk image | Mounts a volume on the machine |
 | tmutil | Listing and running backups | Needs a configured backup destination |
-| launchctl | Loading and unloading a service | Changes running system services |
 | sudo | The password prompt and the timeout | Needs an administrator password and a person |
-| ssh, scp, sftp | Connecting to a real host | Needs a remote machine and credentials |
 | ssh keys | Adding a key to the agent and to a server | Needs a real key and a remote account |
-| ping, traceroute, dig, host, nslookup, whois | Results against the live network | Network access differs by machine and is not deterministic |
 | gzip, bzip2, tar, zip, ditto | Round tripping a real archive with Finder | The archive contents and metadata come from real files |
 
 ## Reporting a failed manual check
