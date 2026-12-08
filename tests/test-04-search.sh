@@ -105,7 +105,12 @@ else
 fi
 
 count=$(printf '' | xargs echo | wc -l | tr -d ' ')
-check_equal "xargs runs once with empty input" "1" "$count"
+if [ "$(uname -s)" = "Darwin" ]; then
+  empty_runs=0
+else
+  empty_runs=1
+fi
+check_equal "xargs handles empty input the way this system does" "$empty_runs" "$count"
 
 printf '\n== which and type ==\n'
 

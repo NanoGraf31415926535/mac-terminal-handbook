@@ -88,7 +88,9 @@ check_equal "wc -m counts characters" "4" "$got"
 # --version.
 if require_command "nano reports a version" nano; then
   if [ "$(uname -s)" = "Darwin" ]; then
-    got=$(nano -version 2>&1)
+    # Pico prints its version and exits. A terminal type and closed stdin keep
+    # it from stopping with a terminal error if that path ever changes.
+    got=$(TERM=dumb nano -version 2>&1 </dev/null)
   else
     got=$(nano --version 2>&1)
   fi
