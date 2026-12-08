@@ -60,6 +60,18 @@ correcting.
 | [scutil](06-networking/scutil.md) | The `--dns` output and `--set` on your release | `--set` needs `sudo` and changes system state |
 | [ping](06-networking/ping.md), [traceroute](06-networking/traceroute.md), [dig](06-networking/dig.md), [host](06-networking/host.md), [nslookup](06-networking/nslookup.md), [whois](06-networking/whois.md) | Results against the live network | Network access differs by machine and is not deterministic |
 | [curl](06-networking/curl.md) | Requests, redirects and HTTP errors against a real server | Needs a live network |
+| [df](07-disk/df.md) | Free space on an external disk, and the shared free space of an APFS container with several volumes | Needs a second disk to plug in |
+| [du](07-disk/du.md) | That `du` reads a folder under `~/Library` after Terminal gains Full Disk Access | Needs Full Disk Access and a desktop session to grant it |
+| [diskutil](07-disk/diskutil.md) | Erasing and repairing a real external volume, and `verifyVolume` on a disk with a known problem | Destroys data, and needs a second disk |
+| [hdiutil](07-disk/hdiutil.md) | Attaching a real installer image read-only, and detaching it while a file on it is open | Mounts a volume on the machine, and needs a real installer |
+| [mount](07-disk/mount.md) | `mount -t msdos` and `-o ro` on a real disk | Needs `sudo` and a disk that holds real data |
+| [umount](07-disk/umount.md) | A volume that is busy, and what `-f` does to it | Needs a mounted volume and can lose data |
+| [tmutil](07-disk/tmutil.md) | `listbackups`, `startbackup --block` and `setdestination` with a real destination | Needs a configured Time Machine disk and, for the setters, `sudo` |
+| [brew](08-packages/brew.md) | Installing, upgrading and cleaning up on a real Homebrew install, including the `g` prefixed GNU tools | Homebrew is not part of macOS and is not installed on a build machine |
+| [xcode-select](08-packages/xcode-select.md) | `--install`, `-s` and `--reset` | Opens a graphical installer, and the setters need `sudo` |
+| [pip3](08-packages/pip3.md) | Installing from an index, and the refusal from an externally managed Python | Needs a network and a real Python install |
+| [npm](08-packages/npm.md) | `npm install`, `npm ci` and a global install, and where the global prefix is | Needs Node, a lock file and a network |
+| [python3 -m venv](08-packages/python3-venv.md) | Creating an environment and installing into it | The install needs a network, and the module can be missing on Linux |
 
 ## Checks for pages that are not written yet
 
@@ -82,9 +94,6 @@ These are listed now so the list stays in one place as the handbook grows.
 | tccutil | Resetting a privacy permission | Changes the privacy database |
 | security | Reading and writing keychain items | Prompts for keychain access |
 | mas | Installing from the App Store | Needs a signed in Apple ID |
-| diskutil erase | Erasing a volume | Destroys data |
-| hdiutil attach | Attaching a disk image | Mounts a volume on the machine |
-| tmutil | Listing and running backups | Needs a configured backup destination |
 | sudo | The password prompt and the timeout | Needs an administrator password and a person |
 | ssh keys | Adding a key to the agent and to a server | Needs a real key and a remote account |
 | gzip, bzip2, tar, zip, ditto | Round tripping a real archive with Finder | The archive contents and metadata come from real files |
