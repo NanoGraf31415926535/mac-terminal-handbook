@@ -84,13 +84,19 @@ got=$(printf 'abc\n' | wc -m | tr -d ' ')
 check_equal "wc -m counts characters" "4" "$got"
 
 # nano
+# On macOS, /usr/bin/nano links to Pico, which uses -version rather than
+# --version.
 if require_command "nano reports a version" nano; then
-  got=$(nano --version 2>&1)
+  if [ "$(uname -s)" = "Darwin" ]; then
+    got=$(nano -version 2>&1)
+  else
+    got=$(nano --version 2>&1)
+  fi
   case "$got" in
-    *[Nn]ano*|[0-9].[0-9]*)
-      pass "nano --version reports a version" ;;
+    *[Nn]ano*|*[Pp]ico*|*[0-9].[0-9]*)
+      pass "nano reports a version" ;;
     *)
-      fail "nano --version reports a version (output was [$got])" ;;
+      fail "nano reports a version (output was [$got])" ;;
   esac
 fi
 skip "nano editing keys (interactive program, checked by hand)"
