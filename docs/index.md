@@ -7,6 +7,7 @@ category index has the pages in reading order.
 - [apropos](04-search/apropos.md): Searching the one line descriptions of the manual pages
 - [awk](03-text/awk.md): Work with fields, conditions and small programs.
 - [basename](01-navigation/basename.md): Take the file name off a path.
+- [brew](08-packages/brew.md): Install, upgrade and remove tools and applications with Homebrew.
 - [cal](05-system/cal.md): A calendar for a month, a year or the months around today.
 - [cat](03-text/cat.md): Print files and join them into one stream.
 - [cd](01-navigation/cd.md): Change directory, go home, go back to the previous folder.
@@ -17,14 +18,18 @@ category index has the pages in reading order.
 - [curl](06-networking/curl.md): Fetch a URL, send headers and a body, and check the status.
 - [cut](03-text/cut.md): Select fields or character positions from each line.
 - [date](05-system/date.md): Print, format, parse and calculate with dates.
+- [df](07-disk/df.md): Free space per file system, and what the columns mean.
 - [diff](03-text/diff.md): Compare files or directories line by line.
 - [dig](06-networking/dig.md): Full DNS queries, including `+trace` and reverse lookups.
 - [dirname](01-navigation/dirname.md): Take the directory off a path.
+- [diskutil](07-disk/diskutil.md): List, inspect, mount, eject, verify and erase disks and volumes.
+- [du](07-disk/du.md): The space a directory or a file tree is using.
 - [env](05-system/env.md): Print the environment or run a command with changes.
 - [fg and bg](05-system/fg-bg.md): Move jobs between the foreground and the background.
 - [file](01-navigation/file.md): Guess a file's type from its contents.
 - [find](04-search/find.md): Files selected by name, type, size, age or permission
 - [grep](04-search/grep.md): Lines that match a pattern, in one file or a whole tree
+- [hdiutil](07-disk/hdiutil.md): Create, attach, convert and detach disk images.
 - [head](03-text/head.md): Print the first lines or bytes of a file.
 - [history](05-system/history.md): The commands you have run in this shell.
 - [host](06-networking/host.md): Short DNS answers for a name or an address.
@@ -44,21 +49,25 @@ category index has the pages in reading order.
 - [mdls](04-search/mdls.md): The metadata attributes that Spotlight stores for a file
 - [mdutil](04-search/mdutil.md): Whether a volume is indexed, and rebuilding the index
 - [mkdir](02-files/mkdir.md): Create directories, including missing parents.
+- [mount](07-disk/mount.md): What is mounted now, and the mount operation itself.
 - [mv](02-files/mv.md): Move and rename, across directories or across volumes.
 - [nano](03-text/nano.md): Edit a file with a small, menu driven editor.
 - [nc](06-networking/nc.md): Test a port, listen on one, or send raw data.
 - [netstat](06-networking/netstat.md): Connections, the routing table and interface counters.
 - [nettop](06-networking/nettop.md): Network use per process, socket or route.
 - [networksetup](06-networking/networksetup.md): Services, DNS servers and proxy settings.
+- [npm](08-packages/npm.md): Install and manage JavaScript packages.
 - [nslookup](06-networking/nslookup.md): One shot and interactive DNS queries.
 - [open](01-navigation/open.md): Open a file, folder or URL in the right macOS application.
 - [pgrep](05-system/pgrep.md): Find process IDs by name or command line.
 - [ping](06-networking/ping.md): Whether a host answers, and the round trip time.
+- [pip3](08-packages/pip3.md): Install and manage Python packages.
 - [pkill](05-system/pkill.md): Signal every process that matches a pattern.
 - [printenv](05-system/printenv.md): Print one environment variable or all of them.
 - [ps](05-system/ps.md): A snapshot of the process table, with columns you choose.
 - [pushd, popd and dirs](01-navigation/pushd-popd-dirs.md): Keep a stack of directories and move through it.
 - [pwd](01-navigation/pwd.md): Print the current directory, logically and physically.
+- [python3 -m venv](08-packages/python3-venv.md): Make an isolated Python environment for one project.
 - [realpath](01-navigation/realpath.md): Resolve a path to its physical absolute form.
 - [rmdir](02-files/rmdir.md): Remove empty directories and fail when they are not empty.
 - [rm](02-files/rm.md): Delete files and trees, and the flags that make it safe to run.
@@ -76,12 +85,14 @@ category index has the pages in reading order.
 - [tcpdump](06-networking/tcpdump.md): Capture the packets on an interface.
 - [tee](03-text/tee.md): Write output to a file and the terminal at once.
 - [time](05-system/time.md): Measure how long a command takes.
+- [tmutil](07-disk/tmutil.md): Read and control Time Machine backups.
 - [top](05-system/top.md): A live view of processes and their CPU and memory use.
 - [touch](02-files/touch.md): Create empty files and set timestamps.
 - [traceroute](06-networking/traceroute.md): The path to a host, hop by hop.
 - [tree](01-navigation/tree.md): Draw a directory tree, with depth limits and filters.
 - [tr](03-text/tr.md): Translate, delete or squeeze single characters.
 - [type](04-search/type.md): How the shell resolves a name, aliases and builtins included
+- [umount](07-disk/umount.md): Detach a file system without losing data.
 - [uname](05-system/uname.md): The kernel name, release and architecture.
 - [uniq](03-text/uniq.md): Collapse and count adjacent repeated lines.
 - [uptime](05-system/uptime.md): How long the machine has run, and the load averages.
@@ -93,3 +104,4 @@ category index has the pages in reading order.
 - [whois](06-networking/whois.md): The registration record behind a domain or an address.
 - [xargs](04-search/xargs.md): Turning a list of paths into arguments for another command
 - [xattr](02-files/xattr.md): Read and write extended attributes, including quarantine.
+- [xcode-select](08-packages/xcode-select.md): Choose the developer directory and install the command line tools.
