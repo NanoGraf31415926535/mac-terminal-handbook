@@ -138,4 +138,4 @@ avoid the newline in the first place when a script compares exact strings.
 - [ls](ls.md) for a quick listing with `-l`, `-@` and `-O`.
 - [file](file.md) to learn what kind of data the file holds.
 - [realpath](realpath.md) to resolve the path before comparing it.
-- `du` for disk usage as opposed to file size (page planned).
+- [du](../07-disk/du.md) for disk usage as opposed to file size.
