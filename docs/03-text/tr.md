@@ -74,7 +74,7 @@ printf 'a,b,c\n' | tr ',' '\t'
 ```
 
 ```text
-a\tb\tc
+a	b	c
 ```
 
 The backslash forms `\t`, `\n` and `\r` are understood by `tr` itself, so they
@@ -119,7 +119,7 @@ variant that complements using the locale's character set. BSD `tr` on macOS has
 on `-t`, it needs a different approach on macOS, usually a check with `awk`.
 
 Both versions work on bytes rather than characters for multi byte text. A set
-containing `\u00e9` does not match the two bytes of `\u00e9` in UTF-8 as one unit, so
+containing `é` does not match the two bytes of `é` in UTF-8 as one unit, so
 translation of non ASCII characters is unreliable. Use `iconv`, `sed` or `awk`
 for that.
 
