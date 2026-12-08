@@ -23,8 +23,8 @@ classic bug with file names that contain spaces.
 | --- | --- |
 | `-0` | Read null separated items, which is what `find -print0` produces. Handles spaces and newlines in names. |
 | `-n n` | Pass at most n arguments per command. |
-| `-J replstr` | Replace `replstr` in the command with the argument. The BSD spelling on macOS. |
-| `-I replstr` | The GNU spelling of the same idea. Some macOS releases also accept it, unverified here. |
+| `-J replstr` | Put the input where this marker argument stands, instead of at the end. BSD spelling on macOS, and the marker must be a whole argument. |
+| `-I replstr` | Replace `replstr` inside the command arguments, one input line per run. Also on macOS, with a 255 byte limit per replaced argument. |
 | `-p` | Print the command and ask before running it. |
 | `-t` | Print the command before running it, without asking. |
 | `-L n` | Pass at most n input lines per command. |
@@ -67,16 +67,21 @@ arguments and the command fails or, worse, acts on the wrong file.
 ### 4. Put each name in the middle of a command
 
 ```sh
-# macOS spelling, one command per file.
+# macOS spelling. The marker must be a separate argument.
 find . -name '*.jpg' -print0 | xargs -0 -J % cp % backup/
 ```
 
-`-J %` replaces every `%` in the command with the argument. Each file gets its
-own `cp` run, which is slower than `-exec ... +` but easy to read and safe with
-odd names.
+`-J %` moves the input to the place where the `%` argument stands, instead of
+appending it at the end. It does not run the command once per item: the whole
+list goes to one `cp`, which is why `cp` receives many source files and one
+destination directory. The marker has to be a distinct argument; `-J` does not
+recognize a `%` that sits inside a quoted word such as `"item %"`.
 
-On GNU systems the same idea is written `xargs -0 -I % cp % backup/`, and on
-Linux the command below does the same job.
+To run the command once per item with the replacement inside the arguments, use
+`-I %`. BSD `-I` limits each replaced argument to 255 bytes, so a very long
+path is left unreplaced; `-J` does not have that limit.
+
+On GNU systems the replacement spelling is `-I %`, and `-J` is not available.
 
 ### 5. Confirm before running
 
@@ -101,9 +106,11 @@ command with thousands of arguments would exceed the system limit.
 
 ### macOS (BSD) versus GNU/Linux
 
-- `-J` is the documented BSD way to replace a string in the command. GNU `xargs`
-  uses `-I`. Prefer `-J` in scripts that must run on macOS, and check whether
-  `-I` works on your release before relying on it there.
+- `-J` places the input where a distinct marker argument stands, and it does
+  not change how many items go into one command. GNU `xargs` has no `-J`.
+- `-I` replaces the marker inside the arguments and runs the command once per
+  input line. Both macOS and GNU have it, but the BSD version limits each
+  replaced argument to 255 bytes.
 - `-0` works the same on both, and is the portable answer to spaces in names.
 - GNU adds `-d` for an arbitrary delimiter and `-r` to skip running the command
   when the input is empty. The Apple build has neither. Note that both versions
@@ -132,10 +139,11 @@ command with thousands of arguments would exceed the system limit.
   files are deleted, and there is no undo. Print the list first, then delete in a
   temporary directory, then delete for real.
 - Names with spaces, quotes or newlines break default splitting. Use `-0` with a
-  null separated producer, or `-J` with one item per line and `-L 1`.
-- A command that expects one argument per run needs `-n 1` or `-J`. Otherwise it
-  gets a batch, and a tool such as `mv` reads the batch as source and target,
-  which silently moves things in the wrong direction.
+  null separated producer, or `-I` with one item per line.
+- A command that expects one argument per run needs `-n 1` as well as `-I` or
+  `-J`. `-J` alone still passes the whole batch in one command, and a tool such
+  as `mv` then reads the batch as source and target, which silently moves things
+  in the wrong direction.
 - `xargs` runs the command even when the input is empty, unless you are on a GNU
   system and pass `-r`. A command that deletes based on its arguments can then
   behave unexpectedly.
