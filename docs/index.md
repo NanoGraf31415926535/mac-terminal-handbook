@@ -9,6 +9,7 @@ category index has the pages in reading order.
 - [awk](03-text/awk.md): Work with fields, conditions and small programs.
 - [basename](01-navigation/basename.md): Take the file name off a path.
 - [brew](08-packages/brew.md): Install, upgrade and remove tools and applications with Homebrew.
+- [bzip2](12-archives/bzip2.md): Compress one file with bzip2, and test or unpack a `.bz2` file.
 - [caffeinate](09-macos-tools/caffeinate.md): Stop the Mac, or one process, from sleeping for a while.
 - [cal](05-system/cal.md): A calendar for a month, a year or the months around today.
 - [cat](03-text/cat.md): Print files and join them into one stream.
@@ -16,7 +17,9 @@ category index has the pages in reading order.
 - [chgrp](02-files/chgrp.md): Change the group, usually to share a folder.
 - [chmod](02-files/chmod.md): Read and change permission bits, and where ACLs fit in.
 - [chown](02-files/chown.md): Change the owner, usually after a restore.
+- [codesign](11-security/codesign.md): Read and verify a code signature, and sign a program you built.
 - [cp](02-files/cp.md): Copy files and directories, keep metadata, clone files on APFS.
+- [csrutil](11-security/csrutil.md): The System Integrity Protection status, and the Recovery only switch.
 - [curl](06-networking/curl.md): Fetch a URL, send headers and a body, and check the status.
 - [cut](03-text/cut.md): Select fields or character positions from each line.
 - [date](05-system/date.md): Print, format, parse and calculate with dates.
@@ -26,13 +29,16 @@ category index has the pages in reading order.
 - [dig](06-networking/dig.md): Full DNS queries, including `+trace` and reverse lookups.
 - [dirname](01-navigation/dirname.md): Take the directory off a path.
 - [diskutil](07-disk/diskutil.md): List, inspect, mount, eject, verify and erase disks and volumes.
+- [ditto](12-archives/ditto.md): Copy trees and make or unpack Finder style zip archives.
 - [du](07-disk/du.md): The space a directory or a file tree is using.
 - [env](05-system/env.md): Print the environment or run a command with changes.
 - [environment variables and PATH](10-shell/environment-and-path.md): Shell variables, exported variables, and the search path.
 - [fg and bg](05-system/fg-bg.md): Move jobs between the foreground and the background.
 - [file](01-navigation/file.md): Guess a file's type from its contents.
 - [find](04-search/find.md): Files selected by name, type, size, age or permission
+- [Gatekeeper and quarantine](11-security/gatekeeper-and-quarantine.md): The first run check on downloaded software, and the flag that starts it.
 - [grep](04-search/grep.md): Lines that match a pattern, in one file or a whole tree
+- [gzip](12-archives/gzip.md): Compress one file with gzip, and test or unpack a `.gz` file.
 - [hdiutil](07-disk/hdiutil.md): Create, attach, convert and detach disk images.
 - [head](03-text/head.md): Print the first lines or bytes of a file.
 - [history](05-system/history.md): The commands you have run in this shell.
@@ -52,6 +58,7 @@ category index has the pages in reading order.
 - [ls](01-navigation/ls.md): List a directory, including hidden files and macOS metadata.
 - [man](04-search/man.md): Reading the reference for the version you actually have
 - [mas](09-macos-tools/mas.md): Install and update App Store applications from the shell.
+- [md5](12-archives/md5.md): The old MD5 digest, and why `shasum -a 256` replaces it.
 - [mdfind](04-search/mdfind.md): Spotlight queries: fast, indexed, and macOS only
 - [mdls](04-search/mdls.md): The metadata attributes that Spotlight stores for a file
 - [mdutil](04-search/mdutil.md): Whether a volume is indexed, and rebuilding the index
@@ -94,17 +101,22 @@ category index has the pages in reading order.
 - [screencapture](09-macos-tools/screencapture.md): Capture the screen, a window or a selection.
 - [scutil](06-networking/scutil.md): Computer name, DNS, proxies and reachability.
 - [sed](03-text/sed.md): Substitute, delete and print lines in a stream.
+- [setuid and sticky bits](11-security/setuid-and-sticky-bits.md): The bits that change who a program runs as, and who may delete a file.
 - [sftp](06-networking/sftp.md): Copy files over SSH with a prompt or a batch file.
+- [shasum](12-archives/shasum.md): SHA-256 and other digests, and checking a file against a published value.
 - [shell startup files](10-shell/startup-files.md): .zshrc, .zprofile, .bash_profile and the order they load in.
 - [sips](09-macos-tools/sips.md): Read and change the size, format and rotation of images.
 - [softwareupdate](09-macos-tools/softwareupdate.md): List and install macOS updates.
 - [sort](03-text/sort.md): Sort lines by text, number or field.
 - [spctl](09-macos-tools/spctl.md): Ask Gatekeeper about an app, a package or a document.
 - [ssh](06-networking/ssh.md): An encrypted shell on a remote host.
+- [ssh keys](11-security/ssh-keys.md): Make a key with a passphrase, set its modes, install the public half, and use the agent.
 - [stat](01-navigation/stat.md): Read size, times, permissions and owner in a scriptable form.
+- [sudo](11-security/sudo.md): Run one command as root, and what that power can break.
 - [sw_vers](05-system/sw_vers.md): The macOS product version and build.
 - [system_profiler](05-system/system_profiler.md): The hardware and software configuration.
 - [tail](03-text/tail.md): Print the last lines, follow a growing log, or reverse a file.
+- [tar](12-archives/tar.md): Create, list and extract tar archives with the bsdtar that ships with macOS.
 - [tcpdump](06-networking/tcpdump.md): Capture the packets on an interface.
 - [tee](03-text/tee.md): Write output to a file and the terminal at once.
 - [textutil](09-macos-tools/textutil.md): Convert documents between text, rich text, HTML and Word formats.
@@ -119,6 +131,7 @@ category index has the pages in reading order.
 - [umount](07-disk/umount.md): Detach a file system without losing data.
 - [uname](05-system/uname.md): The kernel name, release and architecture.
 - [uniq](03-text/uniq.md): Collapse and count adjacent repeated lines.
+- [unzip](12-archives/unzip.md): List, test and extract a zip archive, in a fresh directory.
 - [uptime](05-system/uptime.md): How long the machine has run, and the load averages.
 - [vim](03-text/vim.md): Edit a file with the modal editor that ships with macOS.
 - [wc](03-text/wc.md): Count lines, words, characters and bytes.
@@ -130,3 +143,4 @@ category index has the pages in reading order.
 - [xargs](04-search/xargs.md): Turning a list of paths into arguments for another command
 - [xattr](02-files/xattr.md): Read and write extended attributes, including quarantine.
 - [xcode-select](08-packages/xcode-select.md): Choose the developer directory and install the command line tools.
+- [zip](12-archives/zip.md): Make a zip archive, list it, and test it before you send it.

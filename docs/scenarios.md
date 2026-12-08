@@ -38,6 +38,29 @@ Two more jobs are covered by the pages that now exist:
   assertions` lists what is holding it awake, and
   [caffeinate](09-macos-tools/caffeinate.md) explains the temporary case.
 
+## Archives and downloads
+
+Three more jobs can be done with the [archives](12-archives/README.md) pages:
+
+- Check a download before you open it: [shasum](12-archives/shasum.md) with
+  `-a 256` gives a digest, and you compare it with the value the vendor
+  published. A match is not proof that the file is safe, only that it is the file
+  the value belongs to, so read the Gatekeeper section of
+  [Gatekeeper and quarantine](11-security/gatekeeper-and-quarantine.md) as well.
+- Send a folder to someone: [tar](12-archives/tar.md) `-czf` or
+  [zip](12-archives/zip.md) `-r` makes one file, and listing it with `tar -tf` or
+  `unzip -l` before you send it shows what is inside. Check the listing for a
+  private file before the message goes out.
+- Unpack an archive without damage: list it, make a new empty directory, and
+  extract into that directory with `tar -xzf archive.tar.gz -C fresh` or
+  `unzip -q archive.zip -d fresh`. Never extract over the folder you already
+  have, because files with the same name are replaced and nothing asks.
+
+One more job belongs to [security](11-security/README.md): logging in to a
+server without a password. [ssh keys](11-security/ssh-keys.md) covers the key,
+its file modes and the agent, and [ssh](06-networking/ssh.md) covers the
+connection. The private key never leaves your Mac.
+
 The rest of the scenarios page will be written when the categories it depends
 on exist. Until then this list is the honest state of it: every recipe above can
 be done with the pages that are finished, and none of them is written as a
