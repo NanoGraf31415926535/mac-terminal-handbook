@@ -270,10 +270,10 @@ if require_command "iconv lists encodings" iconv; then
   check_contains "iconv -l lists UTF-8" "$got" "UTF-8"
 
   got=$(printf 'caf\303\251\n' | iconv -f UTF-8 -t UTF-8)
-  check_equal "iconv round trips UTF-8" "caf\u00e9" "$got"
+  check_equal "iconv round trips UTF-8" "café" "$got"
 
   got=$(printf 'caf\351\n' | iconv -f ISO-8859-1 -t UTF-8)
-  check_equal "iconv converts Latin-1 to UTF-8" "caf\u00e9" "$got"
+  check_equal "iconv converts Latin-1 to UTF-8" "café" "$got"
 
   printf 'caf\303\251\n' | iconv -f UTF-8 -t ASCII >/dev/null 2>&1
   status=$?
