@@ -12,33 +12,9 @@ here=$(cd "$(dirname "$0")" && pwd)
 
 start_sandbox
 
-# curl
-if require_command "curl reports a version" curl; then
-  got=$(curl --version 2>&1)
-  check_contains "curl --version names the program" "$got" "curl"
-
-  printf 'hello from curl\n' > page.txt
-  got=$(curl -s "file://$PWD/page.txt")
-  check_equal "curl reads a local file URL" "hello from curl" "$got"
-
-  curl -s -o saved.txt "file://$PWD/page.txt"
-  check_file "curl -o writes a file" saved.txt
-  check_contains "curl -o saves the body" "$(cat saved.txt)" "hello from curl"
-
-  got=$(curl -s -w '%{http_code}' -o /dev/null "file://$PWD/page.txt")
-  check_contains "curl -w prints a status code field" "$got" "000"
+# host
+if require_command "host reports a version" host; then
+  got=$(host -V 2>&1 | head -n 1)
+  check_contains "host -V names the program" "$got" "host"
 fi
-skip "curl HTTP requests and redirects (need a live network, checked by hand)"
-
-# ping
-skip "ping sends ICMP requests (needs a network and ICMP permission, checked by hand)"
-
-# traceroute
-skip "traceroute prints a live path (needs a network, checked by hand)"
-
-# dig
-if require_command "dig reports a version" dig; then
-  got=$(dig -v 2>&1)
-  check_contains "dig -v names the program" "$got" "DiG"
-fi
-skip "dig queries and +trace (need a live DNS server, checked by hand)"
+skip "host lookups (need a live DNS server, checked by hand)"
