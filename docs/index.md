@@ -4,10 +4,12 @@ Every finished page, A to Z, with a one line description. The
 [table of contents](../README.md) groups the same pages by category, and each
 category index has the pages in reading order.
 
+- [aliases and functions](10-shell/aliases-and-functions.md): Short names for a command line, and small functions with arguments.
 - [apropos](04-search/apropos.md): Searching the one line descriptions of the manual pages
 - [awk](03-text/awk.md): Work with fields, conditions and small programs.
 - [basename](01-navigation/basename.md): Take the file name off a path.
 - [brew](08-packages/brew.md): Install, upgrade and remove tools and applications with Homebrew.
+- [caffeinate](09-macos-tools/caffeinate.md): Stop the Mac, or one process, from sleeping for a while.
 - [cal](05-system/cal.md): A calendar for a month, a year or the months around today.
 - [cat](03-text/cat.md): Print files and join them into one stream.
 - [cd](01-navigation/cd.md): Change directory, go home, go back to the previous folder.
@@ -18,6 +20,7 @@ category index has the pages in reading order.
 - [curl](06-networking/curl.md): Fetch a URL, send headers and a body, and check the status.
 - [cut](03-text/cut.md): Select fields or character positions from each line.
 - [date](05-system/date.md): Print, format, parse and calculate with dates.
+- [defaults](09-macos-tools/defaults.md): Read and write the preference settings that applications store.
 - [df](07-disk/df.md): Free space per file system, and what the columns mean.
 - [diff](03-text/diff.md): Compare files or directories line by line.
 - [dig](06-networking/dig.md): Full DNS queries, including `+trace` and reverse lookups.
@@ -25,6 +28,7 @@ category index has the pages in reading order.
 - [diskutil](07-disk/diskutil.md): List, inspect, mount, eject, verify and erase disks and volumes.
 - [du](07-disk/du.md): The space a directory or a file tree is using.
 - [env](05-system/env.md): Print the environment or run a command with changes.
+- [environment variables and PATH](10-shell/environment-and-path.md): Shell variables, exported variables, and the search path.
 - [fg and bg](05-system/fg-bg.md): Move jobs between the foreground and the background.
 - [file](01-navigation/file.md): Guess a file's type from its contents.
 - [find](04-search/find.md): Files selected by name, type, size, age or permission
@@ -32,10 +36,12 @@ category index has the pages in reading order.
 - [hdiutil](07-disk/hdiutil.md): Create, attach, convert and detach disk images.
 - [head](03-text/head.md): Print the first lines or bytes of a file.
 - [history](05-system/history.md): The commands you have run in this shell.
+- [history and completion](10-shell/history-and-completion.md): Recall and search past commands, and let Tab finish names.
 - [host](06-networking/host.md): Short DNS answers for a name or an address.
 - [iconv](03-text/iconv.md): Convert text between character encodings.
 - [id](05-system/id.md): User and group IDs, and the group list.
 - [ifconfig](06-networking/ifconfig.md): Interface addresses, netmasks and link state.
+- [job control](10-shell/job-control.md): Background processes, and moving them between the background and the foreground.
 - [jobs](05-system/jobs.md): The jobs the current shell is tracking.
 - [killall](05-system/killall.md): Signal every process with a given name.
 - [kill](05-system/kill.md): Send a signal to one process by PID.
@@ -45,6 +51,7 @@ category index has the pages in reading order.
 - [lsof](06-networking/lsof.md): The process behind an open socket or file.
 - [ls](01-navigation/ls.md): List a directory, including hidden files and macOS metadata.
 - [man](04-search/man.md): Reading the reference for the version you actually have
+- [mas](09-macos-tools/mas.md): Install and update App Store applications from the shell.
 - [mdfind](04-search/mdfind.md): Spotlight queries: fast, indexed, and macOS only
 - [mdls](04-search/mdls.md): The metadata attributes that Spotlight stores for a file
 - [mdutil](04-search/mdutil.md): Whether a volume is indexed, and rebuilding the index
@@ -59,24 +66,40 @@ category index has the pages in reading order.
 - [npm](08-packages/npm.md): Install and manage JavaScript packages.
 - [nslookup](06-networking/nslookup.md): One shot and interactive DNS queries.
 - [open](01-navigation/open.md): Open a file, folder or URL in the right macOS application.
+- [osascript](09-macos-tools/osascript.md): Run AppleScript or JavaScript for Automation from the shell.
+- [pbcopy](09-macos-tools/pbcopy.md): Copy standard input to the macOS pasteboard.
+- [pbpaste](09-macos-tools/pbpaste.md): Print the pasteboard so a command can use it.
 - [pgrep](05-system/pgrep.md): Find process IDs by name or command line.
 - [ping](06-networking/ping.md): Whether a host answers, and the round trip time.
 - [pip3](08-packages/pip3.md): Install and manage Python packages.
 - [pkill](05-system/pkill.md): Signal every process that matches a pattern.
+- [plutil](09-macos-tools/plutil.md): Check, print and convert property list files.
+- [pmset](09-macos-tools/pmset.md): Read and change the power and sleep settings.
 - [printenv](05-system/printenv.md): Print one environment variable or all of them.
+- [prompt and PS1](10-shell/prompt-and-ps1.md): The prompt string, its zsh and bash sequences, and colour.
 - [ps](05-system/ps.md): A snapshot of the process table, with columns you choose.
 - [pushd, popd and dirs](01-navigation/pushd-popd-dirs.md): Keep a stack of directories and move through it.
 - [pwd](01-navigation/pwd.md): Print the current directory, logically and physically.
 - [python3 -m venv](08-packages/python3-venv.md): Make an isolated Python environment for one project.
+- [qlmanage](09-macos-tools/qlmanage.md): A Quick Look preview or thumbnail from the shell.
+- [quoting and escaping](10-shell/quoting-and-escaping.md): Single quotes, double quotes, backslashes and the splitting rules.
 - [realpath](01-navigation/realpath.md): Resolve a path to its physical absolute form.
+- [redirection and pipes](10-shell/redirection-and-pipes.md): The three streams, heredocs and pipelines.
 - [rmdir](02-files/rmdir.md): Remove empty directories and fail when they are not empty.
 - [rm](02-files/rm.md): Delete files and trees, and the flags that make it safe to run.
 - [rsync](02-files/rsync.md): Copy or mirror a tree locally or over ssh.
+- [say](09-macos-tools/say.md): Speak text, or write the speech to an audio file.
 - [scp](06-networking/scp.md): Copy files over SSH.
+- [security](09-macos-tools/security.md): Keychain and certificate lookups, without printing secrets.
+- [screencapture](09-macos-tools/screencapture.md): Capture the screen, a window or a selection.
 - [scutil](06-networking/scutil.md): Computer name, DNS, proxies and reachability.
 - [sed](03-text/sed.md): Substitute, delete and print lines in a stream.
 - [sftp](06-networking/sftp.md): Copy files over SSH with a prompt or a batch file.
+- [shell startup files](10-shell/startup-files.md): .zshrc, .zprofile, .bash_profile and the order they load in.
+- [sips](09-macos-tools/sips.md): Read and change the size, format and rotation of images.
+- [softwareupdate](09-macos-tools/softwareupdate.md): List and install macOS updates.
 - [sort](03-text/sort.md): Sort lines by text, number or field.
+- [spctl](09-macos-tools/spctl.md): Ask Gatekeeper about an app, a package or a document.
 - [ssh](06-networking/ssh.md): An encrypted shell on a remote host.
 - [stat](01-navigation/stat.md): Read size, times, permissions and owner in a scriptable form.
 - [sw_vers](05-system/sw_vers.md): The macOS product version and build.
@@ -84,6 +107,7 @@ category index has the pages in reading order.
 - [tail](03-text/tail.md): Print the last lines, follow a growing log, or reverse a file.
 - [tcpdump](06-networking/tcpdump.md): Capture the packets on an interface.
 - [tee](03-text/tee.md): Write output to a file and the terminal at once.
+- [textutil](09-macos-tools/textutil.md): Convert documents between text, rich text, HTML and Word formats.
 - [time](05-system/time.md): Measure how long a command takes.
 - [tmutil](07-disk/tmutil.md): Read and control Time Machine backups.
 - [top](05-system/top.md): A live view of processes and their CPU and memory use.
@@ -98,6 +122,7 @@ category index has the pages in reading order.
 - [uptime](05-system/uptime.md): How long the machine has run, and the load averages.
 - [vim](03-text/vim.md): Edit a file with the modal editor that ships with macOS.
 - [wc](03-text/wc.md): Count lines, words, characters and bytes.
+- [what a shell is and how zsh differs from bash on macOS](10-shell/what-a-shell-is.md): Builtins, external programs, login shells and the zsh defaults.
 - [whereis](04-search/whereis.md): A fixed directory search, and why it finds less than you expect
 - [which](04-search/which.md): The first program with that name in your `PATH`
 - [whoami](05-system/whoami.md): The user name the current process runs as.

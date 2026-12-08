@@ -199,18 +199,40 @@ and safety warnings, and related commands.
 
 ### 9. macOS tools
 
-[Category index](docs/09-macos-tools/README.md)
+[Category index](docs/09-macos-tools/README.md) and
+[cheatsheet](docs/cheatsheets/09-macos-tools.md)
 
-Planned pages: defaults, plutil, pbcopy, pbpaste, say, sips, qlmanage,
-screencapture, caffeinate, softwareupdate, pmset, spctl, osascript, mas,
-textutil, security.
+[defaults](docs/09-macos-tools/defaults.md),
+[plutil](docs/09-macos-tools/plutil.md),
+[pbcopy](docs/09-macos-tools/pbcopy.md),
+[pbpaste](docs/09-macos-tools/pbpaste.md),
+[say](docs/09-macos-tools/say.md),
+[sips](docs/09-macos-tools/sips.md),
+[qlmanage](docs/09-macos-tools/qlmanage.md),
+[screencapture](docs/09-macos-tools/screencapture.md),
+[caffeinate](docs/09-macos-tools/caffeinate.md),
+[softwareupdate](docs/09-macos-tools/softwareupdate.md),
+[pmset](docs/09-macos-tools/pmset.md),
+[spctl](docs/09-macos-tools/spctl.md),
+[osascript](docs/09-macos-tools/osascript.md),
+[mas](docs/09-macos-tools/mas.md),
+[textutil](docs/09-macos-tools/textutil.md),
+[security](docs/09-macos-tools/security.md)
 
 ### 10. Shell
 
-[Category index](docs/10-shell/README.md)
+[Category index](docs/10-shell/README.md) and
+[cheatsheet](docs/cheatsheets/10-shell.md)
 
-Planned pages: pipes and redirection, wildcards, command substitution, aliases,
-environment and PATH, dotfiles, zsh versus bash, chsh, background jobs.
+[what a shell is](docs/10-shell/what-a-shell-is.md),
+[the prompt and PS1](docs/10-shell/prompt-and-ps1.md),
+[environment variables and PATH](docs/10-shell/environment-and-path.md),
+[aliases and functions](docs/10-shell/aliases-and-functions.md),
+[quoting and escaping](docs/10-shell/quoting-and-escaping.md),
+[redirection and pipes](docs/10-shell/redirection-and-pipes.md),
+[job control](docs/10-shell/job-control.md),
+[startup files](docs/10-shell/startup-files.md),
+[history and completion](docs/10-shell/history-and-completion.md)
 
 ### 11. Security
 
@@ -285,7 +307,7 @@ and pull request. See [.github/workflows/tests.yml](.github/workflows/tests.yml)
 - Much of macOS specific behaviour cannot be exercised on a Linux build machine
   or without a signed in desktop session. Those checks are marked unverified on
   the page and listed in [manual checks](docs/manual-checks.md).
-- The handbook covers the commands in the table of contents. Categories 9 to 14
+- The handbook covers the commands in the table of contents. Categories 11 to 14
   are not written yet.
 - Terminal output can differ with the macOS version, the terminal application,
   and locale settings, especially for messages that are translated.
