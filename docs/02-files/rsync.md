@@ -172,5 +172,5 @@ how the source path is built:
 - [mv](mv.md) for moves on one volume.
 - [xattr](xattr.md) for the attributes `-E` preserves.
 - [chmod](chmod.md) and [chown](chown.md) for fixing permissions after a restore.
-- `df -h` confirms the destination is mounted and has room. The df page is
-  planned for the disk category.
+- [df](../07-disk/df.md) `-h` confirms the destination is mounted and has
+  room.
