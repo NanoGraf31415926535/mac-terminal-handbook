@@ -8,6 +8,8 @@ One page per category, for the commands people reach for most.
 - [Search](04-search.md)
 - [System](05-system.md)
 - [Networking](06-networking.md)
+- [Disk](07-disk.md)
+- [Packages](08-packages.md)
 
-Cheatsheets for categories 7 to 14 arrive with those categories. Each one is a
+Cheatsheets for categories 9 to 14 arrive with those categories. Each one is a
 single screenful, grouped by task, with a link to the full page for the details.

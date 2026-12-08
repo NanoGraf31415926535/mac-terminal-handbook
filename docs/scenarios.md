@@ -17,11 +17,18 @@ yet. The pieces that are written can already do part of the work:
   [find](04-search/find.md), pass them on with [xargs](04-search/xargs.md) and
   move each one with [mv](02-files/mv.md). Read the safety section of the
   [xargs](04-search/xargs.md) page before running it on real files.
-- Checking what a directory is using: `du -sh` is the command, and its page is
-  planned in the disk category.
+- Checking what a directory is using: [du](07-disk/du.md) `-sh` for one
+  folder, `-d 1` for its children, and [df](07-disk/df.md) `-h` for the free
+  space on the volume.
 - Finding the process on a port: [lsof](06-networking/lsof.md) `-i :3000` and
   [ps](05-system/ps.md), with [grep](04-search/grep.md) to filter the output.
 
-The scenarios page will be written when the categories it depends on exist. Until
-then this list is the honest state of it: three of the five recipes can be done
-with the pages that are finished, and the rest cannot.
+Freeing disk space can now be done by hand from the disk pages:
+[df](07-disk/df.md) `-h` for the volume, [du](07-disk/du.md) `-d 1` to find the
+large folders, and [tmutil](07-disk/tmutil.md) `listlocalsnapshots` for the space
+that snapshots hold. Do not start with a delete: read the space first, then the
+folder, then the file.
+
+The scenarios page will be written when the categories it depends on exist.
+Until then this list is the honest state of it: every recipe above can be done
+with the pages that are finished, and none of them is written as a scenario yet.

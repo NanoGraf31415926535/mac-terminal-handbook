@@ -21,6 +21,13 @@ week needs.
    [system cheatsheet](cheatsheets/05-system.md).
 6. [Networking](06-networking/README.md), then the
    [networking cheatsheet](cheatsheets/06-networking.md).
+7. [Disk](07-disk/README.md), then the [disk cheatsheet](cheatsheets/07-disk.md).
+   Start with `df -h` and `du -sh`, and leave the erase verbs alone until you
+   have read the mistakes section.
+8. [Packages](08-packages/README.md), then the
+   [packages cheatsheet](cheatsheets/08-packages.md). The order that works is
+   the command line tools first, Homebrew second, and a virtual environment or
+   a project folder before the first install of a language package.
 
 Do the examples yourself in a scratch directory rather than only reading them.
 That is where the commands stick.
