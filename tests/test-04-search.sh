@@ -95,8 +95,10 @@ out=$(printf 'with space.txt\000' | xargs -0 echo)
 check_equal "xargs -0 keeps spaces inside an item" "with space.txt" "$out"
 
 if [ "$(uname -s)" = "Darwin" ]; then
-  out=$(printf 'a\nb\n' | xargs -J % echo "item %")
-  check_contains "xargs -J replaces the marker on macOS" "$out" "item a"
+  out=$(printf 'a\nb\n' | xargs -J % echo item %)
+  check_equal "xargs -J places the input at the marker argument" "item a b" "$out"
+  out=$(printf 'a\nb\n' | xargs -I % echo "item %")
+  check_equal "xargs -I runs once per line on macOS" "$(printf 'item a\nitem b')" "$out"
 else
   out=$(printf 'a\nb\n' | xargs -I % echo "item %")
   check_contains "xargs -I replaces the marker on GNU xargs" "$out" "item a"
