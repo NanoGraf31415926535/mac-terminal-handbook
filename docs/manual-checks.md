@@ -72,6 +72,30 @@ correcting.
 | [pip3](08-packages/pip3.md) | Installing from an index, and the refusal from an externally managed Python | Needs a network and a real Python install |
 | [npm](08-packages/npm.md) | `npm install`, `npm ci` and a global install, and where the global prefix is | Needs Node, a lock file and a network |
 | [python3 -m venv](08-packages/python3-venv.md) | Creating an environment and installing into it | The install needs a network, and the module can be missing on Linux |
+| [defaults](09-macos-tools/defaults.md) | Reading a value, writing it back, and confirming the app sees the change after a restart | Changes real user preferences and needs a desktop session |
+| [plutil](09-macos-tools/plutil.md) | Converting and replacing a key in a real application property list | Reads and writes user data outside the project |
+| [pbcopy](09-macos-tools/pbcopy.md) | Pasting copied text into another application | Needs a logged in GUI pasteboard session |
+| [pbpaste](09-macos-tools/pbpaste.md) | Reading text copied in a browser, and the empty pasteboard case | Needs a logged in GUI pasteboard session |
+| [say](09-macos-tools/say.md) | That speech plays, and that `-o` writes a playable AIFF file | Needs a real audio output |
+| [sips](09-macos-tools/sips.md) | Converting a real photo, and checking transparency and metadata in the result | Writes files and changes image pixels, so it cannot run unattended |
+| [qlmanage](09-macos-tools/qlmanage.md) | That `-p` opens a window, and that `-t -o dir` writes the thumbnail | Needs the Quick Look services and a logged in desktop session |
+| [screencapture](09-macos-tools/screencapture.md) | A full screen shot, a selection, a window with `-o`, and the black frame over ssh | Needs Screen Recording permission, a desktop session and a person to select |
+| [caffeinate](09-macos-tools/caffeinate.md) | That a shot keeps the display awake, and that `pmset -g assertions` lists it | Changes power behaviour on the real machine |
+| [softwareupdate](09-macos-tools/softwareupdate.md) | That `--list` shows the current updates, and that `--install --all` finishes | Installs software, needs administrator rights and may restart the Mac |
+| [pmset](09-macos-tools/pmset.md) | The `-g custom` blocks, a `-b` write, and a scheduled wake event that fires | The setters need `sudo` and change power behaviour |
+| [spctl](09-macos-tools/spctl.md) | The `--status` and `--assess` output for a signed notarised app and for an unsigned one | Needs real signed and notarised apps, and the output is release dependent |
+| [osascript](09-macos-tools/osascript.md) | A read only AppleScript query against Finder, and the Automation permission prompt | Needs a desktop session and a person to answer the prompt |
+| [mas](09-macos-tools/mas.md) | `mas list`, `search` and `outdated`, and an install of a free app | Needs a signed in App Store account and changes installed applications |
+| [textutil](09-macos-tools/textutil.md) | Converting an RTFD file and an HTML file that has images | Some conversions need the Cocoa text system and a window server connection |
+| [security](09-macos-tools/security.md) | Listing keychains and reading a certificate in a locked keychain, including the unlock prompt | Needs a keychain unlock prompt and a signed in desktop session |
+| [What a shell is and how zsh differs from bash on macOS](10-shell/what-a-shell-is.md) | That a new Terminal window is a login shell, and which startup files it reads | Needs a Terminal window and a login session |
+| [The prompt and PS1](10-shell/prompt-and-ps1.md) | That the default prompt, one colour change and `RPS1` render correctly | Needs a Terminal window and a login session |
+| [Environment variables and PATH](10-shell/environment-and-path.md) | The default PATH, and the order of the entries from `/etc/paths` and `/etc/paths.d` | Depends on the macOS install and its path files |
+| [Aliases and functions](10-shell/aliases-and-functions.md) | That a definition added to `~/.zshrc` appears in a new window | Needs a login shell and the real startup files |
+| [Redirection and pipes](10-shell/redirection-and-pipes.md) | That a followed log filtered through `grep` shows lines promptly, and that `sudo tee` writes a root owned file | Needs a growing log and a real Mac, so the buffering and the `sudo` case cannot run in CI |
+| [Job control and background processes](10-shell/job-control.md) | `Ctrl+Z`, `bg`, `fg`, `disown`, and the `SIGHUP` when a Terminal window closes | The keys and the signal to a closing window need an interactive session and a real Mac |
+| [Shell startup files](10-shell/startup-files.md) | The order a fresh macOS 14 login shell reads, and the contents of `/etc/zprofile` | Needs a login session and the system files of a real Mac |
+| [History and completion](10-shell/history-and-completion.md) | `Ctrl+R`, the Tab completion after `compinit`, and the default `HISTSIZE` and `SAVEHIST` values | Interactive keys and completion need a Terminal window, and the defaults come from the system files |
 
 ## Checks for pages that are not written yet
 
@@ -79,21 +103,9 @@ These are listed now so the list stays in one place as the handbook grows.
 
 | Page | What a person should check | Why it cannot run in CI |
 | --- | --- | --- |
-| defaults | Reading and writing a preference, then reading it back | Changes user preferences |
-| plutil | Converting a real preferences file | Reads files outside the project and touches user data |
-| pbcopy and pbpaste | Copying between Terminal and another app | Needs a GUI pasteboard session |
-| say | That speech is produced | Needs audio output |
-| screencapture | A screenshot of a window and of the screen | Needs Screen Recording permission and a desktop |
-| qlmanage | Generating a Quick Look thumbnail | Needs the Quick Look services and a desktop session |
-| caffeinate | Keeping a Mac awake for a set time | Changes power behaviour on the machine |
-| softwareupdate | Listing and installing updates | Installs software and needs administrator rights |
-| pmset | Reading and changing power settings | The setters need sudo and change system state |
-| spctl | Assessing a signed app | Needs real signed and notarised apps |
 | codesign | Signing and verifying a test binary | Needs a signing identity in the keychain |
 | csrutil | Reading and changing SIP status | Requires Recovery mode and a restart |
 | tccutil | Resetting a privacy permission | Changes the privacy database |
-| security | Reading and writing keychain items | Prompts for keychain access |
-| mas | Installing from the App Store | Needs a signed in Apple ID |
 | sudo | The password prompt and the timeout | Needs an administrator password and a person |
 | ssh keys | Adding a key to the agent and to a server | Needs a real key and a remote account |
 | gzip, bzip2, tar, zip, ditto | Round tripping a real archive with Finder | The archive contents and metadata come from real files |
