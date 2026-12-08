@@ -25,9 +25,10 @@ bottom two lines list the keys, with `^` meaning the `Ctrl` key.
 | `-B` | Keep a backup of the previous version when saving, named with a `~` at the end. |
 | `-l` | Show line numbers. Newer nano builds only, unverified on older macOS releases. |
 
-Whether `-l` and the long forms such as `--linenumbers` exist depends on the nano
-version. `nano --version` prints the version and the features that build was
-compiled with.
+Whether `-l` and the long forms such as `--linenumbers` exist depends on the
+editor build. GNU nano's `nano --version` prints the version and the features
+that build was compiled with. On macOS the command may be Pico instead; see
+below.
 
 ## Keys worth knowing
 
@@ -100,15 +101,20 @@ rather than a data one.
 
 ### macOS (BSD) versus GNU/Linux
 
-`nano` is the GNU nano editor on both platforms, so the keys are the same. The
-version differs: macOS ships whatever version was current when the release was
-built, and older releases have older nano builds. Flags added in recent years,
-such as `--linenumbers`, may be missing there. `nano --version` is the way to
-check before you rely on one.
+On macOS, `/usr/bin/nano` is a link to Pico since macOS 12.3, so typing `nano`
+may start Pico rather than GNU nano. Pico uses the same basic keys but has no
+syntax highlighting, no line numbers and no `.nanorc` support. It also does not
+accept `nano --version`: Pico treats that argument as a file name. Use
+`nano -version` instead, which prints a line such as `Pico 5.09`. Install GNU
+nano with `brew install nano` to get the fuller editor. Homebrew puts it first in
+`PATH`, and then `nano --version` prints the GNU nano banner.
 
-The other difference is packaging rather than behaviour. Some Linux
-distributions ship a minimal nano without syntax highlighting, and some make you
-install vim separately. macOS ships both as part of the base system.
+On Linux the command is GNU nano. The version differs between distributions, and
+flags added in recent years, such as `--linenumbers`, may be missing in an older
+build. `nano --version` is the way to check before you rely on one.
+
+macOS ships vim as part of the base system. Some Linux distributions do not
+install it by default, so check before you rely on it.
 
 ### zsh versus bash
 
