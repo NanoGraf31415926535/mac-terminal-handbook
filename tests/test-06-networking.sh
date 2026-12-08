@@ -12,11 +12,7 @@ here=$(cd "$(dirname "$0")" && pwd)
 
 start_sandbox
 
-# host
-if require_command "host reports a version" host; then
-  got=$(host -V 2>&1 | head -n 1)
-  check_contains "host -V names the program" "$got" "host"
+# nslookup
+if require_command "nslookup is available" nslookup; then
+  pass "nslookup is available"
 fi
-skip "host lookups (need a live DNS server, checked by hand)"
-
-# nslookup placeholder
