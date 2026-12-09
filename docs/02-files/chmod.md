@@ -183,7 +183,7 @@ The ACL tools are the largest difference. macOS has ACLs built into `chmod` and
 
 - [chown](chown.md) and [chgrp](chgrp.md) for ownership and group.
 - [ls](../01-navigation/ls.md) with `-l` and `-le` to read modes and ACLs.
-- `umask` for the default mode of new files, covered on the shell pages planned
-  for a later category.
+- `umask` for the default mode of new files. It is a shell builtin, so read
+  `man umask` in the shell that creates the file.
 - [xattr](xattr.md) for metadata that is not part of the mode.
 - [cp](cp.md) with `-p` to carry permissions into a copy.

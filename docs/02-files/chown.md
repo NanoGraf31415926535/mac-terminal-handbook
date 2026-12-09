@@ -136,6 +136,6 @@ argument:
 - [chgrp](chgrp.md) to change only the group.
 - [chmod](chmod.md) for the permission bits.
 - [ls](../01-navigation/ls.md) with `-l` to read owner and group.
-- `id -Gn` lists the groups you belong to. The id page is planned for the
-  system category.
+- [id](../05-system/id.md) for the user and group IDs, and `id -Gn` for the groups
+you belong to.
 - [cp](cp.md) with `-p` to keep ownership when copying as root.
