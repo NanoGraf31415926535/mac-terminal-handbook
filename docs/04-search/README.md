@@ -34,6 +34,6 @@ Settings before you conclude the file is gone.
 - [Search cheatsheet](../cheatsheets/04-search.md) for the one screen version.
 - [Manual checks](../manual-checks.md) for the Spotlight and manual page checks
   that need a person on a real Mac.
-- Previous category: [Text](../03-text/).
+- Previous category: [Text](../03-text/README.md).
 - Next category: [System](../05-system/README.md).
 - Back to the [handbook index](../../README.md).

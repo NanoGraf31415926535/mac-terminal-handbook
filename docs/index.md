@@ -1,8 +1,9 @@
 # Alphabetical index
 
-Every page, A to Z, with a one line description. The
+Every command page, A to Z, with a one line description. The
 [table of contents](../README.md) groups the same pages by category, and each
-category index has the pages in reading order.
+category index has the pages in reading order. The cheatsheets and the
+reference pages are listed at the end.
 
 - [aliases and functions](10-shell/aliases-and-functions.md): Short names for a command line, and small functions with arguments.
 - [apropos](04-search/apropos.md): Searching the one line descriptions of the manual pages
@@ -170,3 +171,30 @@ category index has the pages in reading order.
 - [xattr](02-files/xattr.md): Read and write extended attributes, including quarantine.
 - [xcode-select](08-packages/xcode-select.md): Choose the developer directory and install the command line tools.
 - [zip](12-archives/zip.md): Make a zip archive, list it, and test it before you send it.
+
+## Cheatsheets
+
+- [Navigation](cheatsheets/01-navigation.md)
+- [Files](cheatsheets/02-files.md)
+- [Text](cheatsheets/03-text.md)
+- [Search](cheatsheets/04-search.md)
+- [System](cheatsheets/05-system.md)
+- [Networking](cheatsheets/06-networking.md)
+- [Disk](cheatsheets/07-disk.md)
+- [Packages](cheatsheets/08-packages.md)
+- [macOS tools](cheatsheets/09-macos-tools.md)
+- [Shell](cheatsheets/10-shell.md)
+- [Security](cheatsheets/11-security.md)
+- [Archives](cheatsheets/12-archives.md)
+- [Git](cheatsheets/13-git.md)
+- [Scripting](cheatsheets/14-scripting.md)
+
+## Reference pages
+
+- [Cheatsheets](cheatsheets/README.md)
+- [Learning path](learning-path.md)
+- [Scenarios](scenarios.md)
+- [BSD versus GNU](bsd-vs-gnu.md)
+- [bash versus zsh](bash-vs-zsh.md)
+- [Glossary](glossary.md)
+- [Manual checks](manual-checks.md)

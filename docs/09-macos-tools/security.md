@@ -4,8 +4,6 @@ Look up keychain items and certificates from the shell, without printing any sec
 
 **Checked on:** written for macOS 14 with zsh. The commands were not run on a Mac in this environment; flags and output come from the macOS 14 manual pages, and anything that needs a desktop session, `sudo`, audio output, a signed in account or a real Mac is marked unverified and listed in [manual checks](../manual-checks.md).
 
-## Read this first
-
 Never use `security` to print a password. The tool can do it, and this page
 does not show how. A password printed to a terminal stays in the scrollback,
 lands in shell history when it was an argument, and ends up in any log or
