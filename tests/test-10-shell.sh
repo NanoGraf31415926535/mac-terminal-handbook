@@ -6,9 +6,9 @@
 # Checks that need zsh, an interactive shell or the macOS startup files are
 # reported as skipped and listed in docs/manual-checks.md.
 #
-# The job control checks come last on purpose: a background job inherits the
-# EXIT trap from tests/helpers.sh, so when it is stopped the temporary directory
-# can go before the next line. No later check needs a file.
+# The job control checks come last on purpose: they start background jobs, and
+# the temporary directory is removed when the script exits, so no later check
+# should depend on a file.
 set -u
 
 here=$(cd "$(dirname "$0")" && pwd)
@@ -171,6 +171,12 @@ fi
 skip "the startup file order in a real login shell (needs macOS, checked by hand)"
 
 # job control and background processes
+#
+# These checks use process IDs, which is what the page tells a script to do.
+# A job number such as %1 belongs to an interactive shell: in a script job
+# control is off, so the job shares the process group of this script and
+# `kill %1` signals that whole group, this script included. That form is a
+# manual check.
 sleep 30 &
 first=$!
 jobs -p > joblist.txt
@@ -186,6 +192,21 @@ fi
 kill "$first"
 wait "$first" 2>/dev/null
 check_status "wait returns the status of the job" 143 $?
-skip "the kill %1 form in a script (the status a killed job leaves depends on the shell, checked by hand)"
+
+sleep 30 &
+second=$!
+jobs -l > joblist.txt
+check_contains "jobs -l shows the process ID" "$(cat joblist.txt)" "$second"
+if grep -q '^\[[0-9][0-9]*\]' joblist.txt; then
+  pass "jobs -l numbers the job"
+else
+  fail "jobs -l numbers the job"
+fi
+
+kill "$second"
+wait "$second" 2>/dev/null
+check_status "kill by the process ID from jobs -l ends the job" 143 $?
+
+skip "kill %1 in an interactive shell (needs a Terminal window, checked by hand)"
 
 summary
