@@ -11,8 +11,11 @@ One page per category, for the commands people reach for most.
 - [Disk](07-disk.md)
 - [Packages](08-packages.md)
 - [macOS tools](09-macos-tools.md)
+- [Shell](10-shell.md)
 - [Security](11-security.md)
 - [Archives](12-archives.md)
+- [Git](13-git.md)
+- [Scripting](14-scripting.md)
 
-Cheatsheets for categories 13 and 14 arrive with those categories. Each one is a
-single screenful, grouped by task, with a link to the full page for the details.
+Each one is a single screenful, grouped by task, with a link to the full page
+for the details.
