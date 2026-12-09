@@ -124,4 +124,5 @@ unmatched glob with `no matches found`, while bash passes the pattern through an
 - [chmod](chmod.md) for the permission bits that make a group useful.
 - [ls](../01-navigation/ls.md) with `-l` to read the group column.
 - [mkdir](mkdir.md) for creating the shared directory first.
-- `id -Gn` lists your groups. The id page is planned for the system category.
+- [id](../05-system/id.md) for the user and group IDs, and `id -Gn` for the groups
+you belong to.

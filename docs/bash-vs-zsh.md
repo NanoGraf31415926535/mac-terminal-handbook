@@ -42,8 +42,9 @@ not read, which is a common reason an alias "does not work" for someone coming
 from Linux. zsh reads `~/.zshrc` for both login and interactive shells, so one
 file is enough there.
 
-See the [shell category](10-shell/README.md) for the pages about dotfiles and
-PATH, which are planned there.
+See the [shell category](10-shell/README.md) for the pages about dotfiles, and
+[environment variables and PATH](10-shell/environment-and-path.md) for the PATH
+itself.
 
 ## Arrays
 
