@@ -116,12 +116,13 @@ skip_if_macos_only() {
 # Creates a temporary directory, moves into it and arranges for it to be
 # removed when the script exits. Nothing outside this directory is touched.
 start_sandbox() {
-  # TMPDIR ends with a slash on macOS, and mktemp keeps it, so the path would
-  # have two slashes in a row. A shell prints $PWD with one slash, and the
-  # checks compare the two, so trim the trailing slash first.
-  tmp_root=${TMPDIR:-/tmp}
-  tmp_root=${tmp_root%/}
-  sandbox=$(mktemp -d "$tmp_root/mth-test.XXXXXX") || exit 1
+  # TMPDIR ends with a slash on macOS, and a doubled slash makes the printed
+  # path differ from the one the shell reports after cd. Trim it first.
+  base=${TMPDIR:-/tmp}
+  while [ "$base" != "/" ] && [ "${base%/}" != "$base" ]; do
+    base=${base%/}
+  done
+  sandbox=$(mktemp -d "$base/mth-test.XXXXXX") || exit 1
   trap 'cd /; rm -rf "$sandbox"' EXIT INT TERM HUP
   cd "$sandbox" || exit 1
   printf 'sandbox: %s\n' "$sandbox"
