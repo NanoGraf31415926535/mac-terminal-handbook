@@ -195,6 +195,9 @@ process IDs, or keep `$!` when you start the job.
 - `kill %1` and `kill "$pid"` are not interchangeable after the job table
   changes. Use the job number while the shell still lists the job, and the
   process ID when you saved it.
+- In a script, job control is off, so a background job shares the process group
+  of the script. `kill %1` then signals that whole group, the script included.
+  Use `kill "$pid"` in a script.
 - Signalling another user's process needs `sudo` and is outside the scope of
   this page. Unverified: needs `sudo` and a second user.
 - `wait` for a process that has already been reaped returns an error status, so
