@@ -27,13 +27,21 @@ correcting.
 | [tree](01-navigation/tree.md) | That the installed version prints the tree shown on the page | Not part of macOS, so the tests skip it when it is missing |
 | [realpath](01-navigation/realpath.md) | Whether `/usr/bin/realpath` exists and resolves a symlink on your release | The command is release dependent and its presence is unverified |
 | [pushd, popd and dirs](01-navigation/pushd-popd-dirs.md) | That the stack prints in the order shown in an interactive zsh | The printed format is interactive shell behaviour and differs from bash |
+| [basename](01-navigation/basename.md) | The exit status of `basename ""` on macOS, which the GNU page documents and the macOS page does not | The Apple build documents no status for the empty case, so the test only checks the printed line |
+| [cd](01-navigation/cd.md) | Whether `cd ""` returns success in bash 3.2 and in zsh, which the page lists as unverified | Depends on the shell build, and bash 3.2 is only on macOS |
+| [dirname](01-navigation/dirname.md) | How many paths one `dirname` call accepts on your release, since older releases took one | Accepting several paths is release dependent |
+| [file](01-navigation/file.md) | The Apple formats `file` names, such as disk images and compiled property lists | The descriptions come from the magic database of each release |
+| [ls](01-navigation/ls.md) | That `-@` and `-O` still print attributes and flags on your release | Both flags are specific to the macOS version of `ls` and are unverified on old releases |
 | [chown](02-files/chown.md), [chgrp](02-files/chgrp.md) | Changing ownership of a file you own to another user | Needs root or administrator rights, so a test would need sudo |
 | [chmod](02-files/chmod.md) | Setting and reading an ACL entry with `chmod +a` and `ls -le` on an APFS volume | Needs a volume with ACLs enabled and administrator rights |
 | [cp](02-files/cp.md) | That `cp -c` clones data blocks on a real APFS volume | Clone behaviour shows up in disk usage, so it needs a real APFS volume |
 | [mv](02-files/mv.md) | Moving a file between two volumes and confirming it is a copy then a delete | Needs a second mounted volume |
+| [ln](02-files/ln.md) | Whether `/usr/bin/realpath` on macOS accepts `--relative-to`, which the page offers as the replacement for GNU `ln -r` | The flag is release dependent and marked unverified on the page |
 | [sort](03-text/sort.md) | Whether `sort -h` and `sort -V` exist on your release | Both flags are release dependent and marked unverified |
 | [cut](03-text/cut.md) | Whether `cut -c` counts characters or bytes for UTF-8 text | Depends on the Apple build and on the locale |
 | [tail](03-text/tail.md) | That `tail -r` reverses lines and `tail -F` follows a rotated file | `-r` is BSD only and `-F` behaviour depends on the release |
+| [head](03-text/head.md) | Whether `head -c` exists, which the page marks unverified before macOS 13 | The flag is release dependent |
+| [diff](03-text/diff.md) | Whether the Apple build has `-y` side by side output and `--color` | Both are undocumented in the macOS manual and marked unverified |
 | [vim](03-text/vim.md) | Whether the Apple build has clipboard support | Check `vim --version` for plus or minus clipboard, the build differs |
 | [xattr](02-files/xattr.md) | Reading the quarantine flag from a file downloaded in a browser | Needs a file that a browser actually downloaded |
 | [rsync](02-files/rsync.md) | Which rsync your release ships, and whether the flags on the page exist there | Recent macOS releases changed the bundled rsync, so the version matters |
@@ -44,11 +52,14 @@ correcting.
 | [apropos](04-search/apropos.md) | That the whatis database is populated on a fresh install | Depends on which man pages are installed |
 | [man](04-search/man.md) | Reading pages for tools that come with Xcode or Command Line Tools | Those pages are absent until the developer tools are installed |
 | [whereis](04-search/whereis.md) | The exact output for a command that is in several places | Output format changed between macOS releases |
+| [grep](04-search/grep.md) | Which long options such as `--include`, `--exclude` and `--color` the Apple build accepts, and whether `-r` follows symbolic links | The accepted options changed between releases, and the page marks the set and the link behaviour unverified |
+| [type](04-search/type.md) | Whether `type -p` works in zsh, which the page marks unverified | Depends on the zsh build shipped with the release |
 | [top](05-system/top.md), [history](05-system/history.md), [jobs](05-system/jobs.md), [fg and bg](05-system/fg-bg.md) | The interactive display and the job control keys in zsh and bash | Full screen or interactive shell programs cannot be driven reliably from a script |
 | [kill](05-system/kill.md), [killall](05-system/killall.md), [pkill](05-system/pkill.md) | Signalling a process owned by another user, and the `killall -s` dry run | Needs another user's process or `sudo` |
 | [launchctl](05-system/launchctl.md) | Loading, restarting and unloading a user agent | Changes running services |
 | [system_profiler](05-system/system_profiler.md) | That `-json` and the full report work on your release | Slow, and `-json` availability depends on the release |
 | [date](05-system/date.md) | That `-v` arithmetic and `-j -f` parsing match your release | The flags and the accepted input are release dependent |
+| [printenv](05-system/printenv.md) | That the macOS `printenv` still has no `-0`, which the page marks unverified | An Apple build could add the option, so only the release in front of you settles it |
 | [ifconfig](06-networking/ifconfig.md) | Changing an address and taking an interface down and up | Needs `sudo` and cuts connectivity |
 | [networksetup](06-networking/networksetup.md) | Reading and setting DNS, and the Wi-Fi commands on your release | Needs administrator rights and changes connectivity |
 | [netstat](06-networking/netstat.md) | That TCP statistics need `sudo` | The counters are zero without root |
@@ -108,12 +119,17 @@ correcting.
 | [git init](13-git/init.md), [git clone](13-git/clone.md), [git remote](13-git/remote.md) | Cloning and pushing over HTTPS with a personal access token, and the `osxkeychain` helper storing it | Needs a real remote account, a credential prompt and the login keychain |
 | [git fetch and git pull](13-git/fetch-and-pull.md), [git push](13-git/push.md) | A push to a real remote, the non-fast-forward rejection, and `--force-with-lease` on a branch a second account also uses | Needs a real remote and a second account |
 | [git status](13-git/status.md) | How a case only rename appears on a default APFS volume | Depends on the case sensitivity of the volume |
+| [git branch](13-git/branch.md) | The exact error text for a branch rename that changes only the case | Depends on the volume format, and the page marks the wording unverified |
+| [git commit](13-git/commit.md) | Which editor a fresh Mac opens when `git commit` has no `-m` | Depends on `core.editor` and on what the release installs |
+| [git diff](13-git/diff.md) | Whether `--no-index` prints a mode change line on a case insensitive volume | Depends on the volume, and the page marks it unverified |
+| [git log](13-git/log.md) | The `less` keys that scroll sideways through very long lines | The Apple build ships its own `less` key set |
 | [git add](13-git/add.md) | The prompts of `git add -p` | Needs a person to answer them |
 | [git switch, git restore and git checkout](13-git/switch-and-checkout.md) | `git switch --discard-changes` on a file with real edits, and the detached HEAD warning | Throws uncommitted work away, and needs a person to read the output |
 | [Undoing changes in Git](13-git/undoing-changes.md) | `git reset --hard`, `git clean -f` and the reflog after a dropped commit | The point of the check is the loss of work, so it must not run unattended |
 | [git merge](13-git/merge.md) | A conflict resolved in a real editor, and `git mergetool` with a configured tool | Needs an interactive editor |
 | [The shebang line](14-scripting/shebang.md) | That `./script.sh` runs under `/bin/zsh` and under `/bin/bash`, and the message after a CRLF checkout | Needs the macOS shells and the default file system |
 | [Variables and quoting](14-scripting/variables-and-quoting.md), [Loops](14-scripting/loops.md), [Functions](14-scripting/functions.md) | The zsh behaviour shown beside the bash one, including arrays and the loop on the right of a pipe | zsh 5.9 is not installed in this environment |
+| [Conditionals](14-scripting/conditionals.md) | The exact zsh 5.9 wording of a `=~` failure | zsh is not installed here, and the wording is the part the page marks unverified |
 | [Script arguments and getopts](14-scripting/arguments-and-getopts.md), [Exit codes](14-scripting/exit-codes.md) | The zsh `getopts` defaults, and the code a signal leaves in a real Terminal window | zsh and real signals are not available in this environment |
 | [Strict mode](14-scripting/strict-mode.md) | That `set -euo pipefail` behaves as the page shows in zsh 5.9, and that `pipefail` exists in `/bin/sh` | zsh is not installed, and the `/bin/sh` behaviour is release dependent |
 | [Reading input](14-scripting/reading-input.md) | `read -s`, `read -p` and the zsh prompt form in a real Terminal window | Needs an interactive terminal |
