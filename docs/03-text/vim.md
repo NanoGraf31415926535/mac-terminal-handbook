@@ -30,7 +30,7 @@ is a normal console build without a graphical interface. Whether it includes
 clipboard support depends on the build: `vim --version | grep clipboard` shows
 `+clipboard` or `-clipboard`, and on macOS 14 this is unverified.
 
-## Keys worth knowing
+### Keys worth knowing
 
 | Key | What it does |
 | --- | --- |

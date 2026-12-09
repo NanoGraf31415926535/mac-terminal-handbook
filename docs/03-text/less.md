@@ -26,7 +26,7 @@ That is the point of it, and it is also why it does not belong inside a script.
 | `+F` | Start in follow mode, like `tail -f`. |
 | `+/pattern` | Start at the first line matching `pattern`. |
 
-## Keys worth knowing
+### Keys worth knowing
 
 | Key | What it does |
 | --- | --- |

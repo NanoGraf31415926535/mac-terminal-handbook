@@ -30,7 +30,7 @@ editor build. GNU nano's `nano --version` prints the version and the features
 that build was compiled with. On macOS the command may be Pico instead; see
 below.
 
-## Keys worth knowing
+### Keys worth knowing
 
 | Key | What it does |
 | --- | --- |
@@ -112,9 +112,6 @@ nano with `brew install nano` to get the fuller editor. Homebrew puts it first i
 On Linux the command is GNU nano. The version differs between distributions, and
 flags added in recent years, such as `--linenumbers`, may be missing in an older
 build. `nano --version` is the way to check before you rely on one.
-
-macOS ships vim as part of the base system. Some Linux distributions do not
-install it by default, so check before you rely on it.
 
 ### zsh versus bash
 
