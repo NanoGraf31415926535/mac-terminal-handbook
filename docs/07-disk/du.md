@@ -97,15 +97,17 @@ attributes. The sizes are not a proof that the contents match; use `diff -r` or
 ### 7. Measure a scratch folder
 
 ```sh
-mkdir -p /tmp/du-demo/inner
-printf 'a%.0s' $(seq 1 2000) > /tmp/du-demo/inner/file.txt
-du -sk /tmp/du-demo
-rm -rf /tmp/du-demo
+demo=$(mktemp -d)
+mkdir -p "$demo/inner"
+printf 'a%.0s' $(seq 1 2000) > "$demo/inner/file.txt"
+du -sk "$demo"
+rm -rf "$demo"
 ```
 
-The last two lines are the cleanup, and the whole example stays under `/tmp`.
-Writing a test tree in a temporary directory is the safe way to learn what the
-numbers do before you point `du` at your home folder.
+`mktemp -d` makes a new temporary directory and prints its path. The last line
+removes that directory again, so the delete stays inside it. Writing a test tree
+in a temporary directory is the safe way to learn what the numbers do before you
+point `du` at your home folder.
 
 ## Variations
 

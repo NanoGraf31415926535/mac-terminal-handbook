@@ -48,25 +48,33 @@ it.
 ### 3. Remove a directory and its contents
 
 ```sh
-mkdir -p scratch/inner
-printf 'test\n' > scratch/inner/file.txt
-rm -r scratch
+demo=$(mktemp -d)
+mkdir -p "$demo/scratch/inner"
+printf 'test\n' > "$demo/scratch/inner/file.txt"
+rm -r "$demo/scratch"
+rm -r "$demo"
 ```
 
-This is safe because `scratch` is a directory you just made. In real use, read the
+This is safe because `mktemp -d` makes a new temporary directory, the tree lives
+inside it, and the last line removes that directory again. In real use, read the
 path twice before running `rm -r`, and prefer a path that starts with `./` so a
 typo cannot reach outside the current directory.
 
 ### 4. Check the path before the force delete
 
 ```sh
-target="$HOME/Downloads/old-installer"
+demo=$(mktemp -d)
+target="$demo/old-installer"
+mkdir -p "$target"
 printf 'about to remove: %s\n' "$target"
 rm -rf -- "$target"
+rm -rf "$demo"
 ```
 
-The `echo` or `printf` line is the dry run. `--` stops `rm` from reading a name
-that starts with a dash as a flag. The quotes keep a path with spaces together.
+The demo above works on a temporary directory, so nothing of yours is at risk.
+The `printf` line is the dry run: it prints the exact path, and you read it before
+`rm` sees it. `--` stops `rm` from reading a name that starts with a dash as a
+flag. The quotes keep a path with spaces together.
 
 ### 5. Ask for each file
 
