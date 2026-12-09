@@ -96,7 +96,7 @@ xattr -r -l Downloads
 With `-l` this prints each name and its value, so a tree with many files makes a
 long report. Use `find` and `xargs` when you need to select the files first.
 
-## The quarantine attribute
+### The quarantine attribute
 
 When a browser or Mail saves a file, macOS attaches `com.apple.quarantine`. The
 first time you open it, Gatekeeper checks the signature and asks for

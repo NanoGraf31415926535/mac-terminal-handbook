@@ -31,7 +31,7 @@ chmod -R [options] mode directory ...
 | `-i` | Remove the inherited bit from the file's ACL entries. |
 | `-I` | Remove all inherited entries from the file's ACL. |
 
-## Reading a mode
+### Reading a mode
 
 A mode has three digits, one for the owner, one for the group, and one for
 everyone else:

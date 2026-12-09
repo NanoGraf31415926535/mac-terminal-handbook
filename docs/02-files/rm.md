@@ -29,21 +29,25 @@ rm -r [options] directory ...
 ### 1. Remove one file
 
 ```sh
+cd "$(mktemp -d)"
+printf 'notes\n' > notes.txt
 rm notes.txt
 ```
 
 There is no Trash and no confirmation. The file is unlinked, and if no other name
-points at the same data, the space is free.
+points at the same data, the space is free. The first two lines make a throwaway
+file in a new temporary directory, so the delete cannot reach anything of yours.
 
 ### 2. Remove a file only if it exists
 
 ```sh
+cd "$(mktemp -d)"
 rm -f build/output.log
 ```
 
 `-f` makes a missing file a success, which is what you want in a cleanup script.
 It also suppresses prompts and ignores a read only file, so use it when you mean
-it.
+it. The `cd` keeps the example inside a temporary directory.
 
 ### 3. Remove a directory and its contents
 
@@ -79,11 +83,15 @@ flag. The quotes keep a path with spaces together.
 ### 5. Ask for each file
 
 ```sh
+cd "$(mktemp -d)"
+printf 'a\n' > one.log
+printf 'b\n' > two.log
 rm -i *.log
 ```
 
 `rm` prints each name and waits for `y`. This is slow, and it is the right choice
-the first time you clean up a directory whose layout you do not know.
+the first time you clean up a directory whose layout you do not know. The
+temporary directory keeps the example away from your own logs.
 
 ## Variations
 
