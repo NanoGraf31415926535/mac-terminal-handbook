@@ -66,5 +66,5 @@ this category comes from mixing them up.
 - [md5](md5.md) and [shasum](shasum.md) for the two checksum commands, and
   [xattr](../02-files/xattr.md) for the quarantine flag an archive can carry.
 - Previous category: [Security](../11-security/README.md).
-- Next category: [Git](../13-git/README.md), which is not written yet.
+- Next category: [Git](../13-git/README.md).
 - Back to the [handbook index](../../README.md).

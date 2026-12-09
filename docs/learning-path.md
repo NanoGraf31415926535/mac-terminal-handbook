@@ -1,10 +1,9 @@
 # Learning path
 
-A beginner, intermediate and advanced order for working through the handbook is
-planned for a later stage. It will take the pages in an order that builds up,
-with a short note on what each step teaches and what to try before moving on.
-
-## Where to start today
+The pages build on each other, so this is an order to read them in. Each step
+says what it teaches and what to try before moving on. The first twelve
+categories are about the machine. The last two, Git and scripting, are about
+work you keep: a history of your files, and commands you can run again.
 
 If you are new to Terminal, start with the navigation category. It covers moving
 around, seeing where you are, and opening things, which is most of what the first
@@ -47,8 +46,24 @@ week needs.
     `unzip`, and learn the habit of listing before extracting. Then read
     `shasum -a 256`, which is the one command here that checks a download you
     cannot see.
+13. [Git](13-git/README.md), then the [Git cheatsheet](cheatsheets/13-git.md).
+    Do the first four commands in a throwaway folder made with `mktemp -d`:
+    `init`, `status`, `add` and `commit`. Then read
+    [undoing changes](13-git/undoing-changes.md) before you need it, because it
+    is the page that says which commands throw work away. Leave the remote
+    pages until the local ones are automatic, and read
+    [push](13-git/push.md) before the first force push you are tempted by.
+14. [Scripting](14-scripting/README.md), then the
+    [scripting cheatsheet](cheatsheets/14-scripting.md). Start with the
+    [shebang line](14-scripting/shebang.md) and
+    [quoting](14-scripting/variables-and-quoting.md), write one small script
+    with an argument and an exit code, then read
+    [strict mode](14-scripting/strict-mode.md) and
+    [writing and debugging](14-scripting/writing-and-debugging.md).
 
-Categories 13 and 14 are not written yet, so the path stops here for now.
+That is every category. From here the way forward is a real job: pick a task
+you do by hand twice a week and turn it into a script, and keep a project in
+Git from the first file rather than adding it later.
 
 Do the examples yourself in a scratch directory rather than only reading them.
 That is where the commands stick.
