@@ -139,6 +139,7 @@ category index has the pages in reading order.
 - [system_profiler](05-system/system_profiler.md): The hardware and software configuration.
 - [tail](03-text/tail.md): Print the last lines, follow a growing log, or reverse a file.
 - [tar](12-archives/tar.md): Create, list and extract tar archives with the bsdtar that ships with macOS.
+- [tccutil](11-security/tccutil.md): Reset the privacy permissions that macOS records for applications.
 - [tcpdump](06-networking/tcpdump.md): Capture the packets on an interface.
 - [tee](03-text/tee.md): Write output to a file and the terminal at once.
 - [textutil](09-macos-tools/textutil.md): Convert documents between text, rich text, HTML and Word formats.
