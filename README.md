@@ -263,18 +263,43 @@ and safety warnings, and related commands.
 
 ### 13. Git
 
-[Category index](docs/13-git/README.md)
+[Category index](docs/13-git/README.md) and
+[cheatsheet](docs/cheatsheets/13-git.md)
 
-Planned pages: git init and clone, git add, git commit, git status and diff,
-git log, git branch, git switch and checkout, git remote, git fetch, pull and
-push, git stash, git reset and revert, git config and aliases, gitignore.
+[git init](docs/13-git/init.md),
+[git clone](docs/13-git/clone.md),
+[git status](docs/13-git/status.md),
+[git add](docs/13-git/add.md),
+[git commit](docs/13-git/commit.md),
+[git diff](docs/13-git/diff.md),
+[git log](docs/13-git/log.md),
+[git branch](docs/13-git/branch.md),
+[git switch, restore and checkout](docs/13-git/switch-and-checkout.md),
+[undoing changes](docs/13-git/undoing-changes.md),
+[git merge](docs/13-git/merge.md),
+[git remote](docs/13-git/remote.md),
+[git fetch and git pull](docs/13-git/fetch-and-pull.md),
+[git push](docs/13-git/push.md),
+[git stash](docs/13-git/stash.md)
 
 ### 14. Scripting
 
-[Category index](docs/14-scripting/README.md)
+[Category index](docs/14-scripting/README.md) and
+[cheatsheet](docs/cheatsheets/14-scripting.md)
 
-Planned pages: shebang, variables, loops, conditionals, functions, arguments,
-exit codes, strict mode, traps, reading input.
+[the shebang line](docs/14-scripting/shebang.md),
+[variables and quoting](docs/14-scripting/variables-and-quoting.md),
+[conditionals](docs/14-scripting/conditionals.md),
+[loops](docs/14-scripting/loops.md),
+[functions](docs/14-scripting/functions.md),
+[script arguments and getopts](docs/14-scripting/arguments-and-getopts.md),
+[exit codes](docs/14-scripting/exit-codes.md),
+[strict mode](docs/14-scripting/strict-mode.md),
+[reading input](docs/14-scripting/reading-input.md),
+[writing and debugging a small script](docs/14-scripting/writing-and-debugging.md)
+
+That is all fourteen categories, and every page linked above exists. The
+[alphabetical index](docs/index.md) lists the same pages by name.
 
 ### Reference pages
 
@@ -321,8 +346,10 @@ and pull request. See [.github/workflows/tests.yml](.github/workflows/tests.yml)
 - Much of macOS specific behaviour cannot be exercised on a Linux build machine
   or without a signed in desktop session. Those checks are marked unverified on
   the page and listed in [manual checks](docs/manual-checks.md).
-- The handbook covers the commands in the table of contents. Categories 13 and
-  14 are not written yet.
+- The Git and scripting categories were added last, so their examples have had
+  less review than the earlier ones. The Git pages need a real remote and a
+  credential before every example can be checked, and the scripting pages that
+  depend on zsh 5.9 could only be read from the manual, not run.
 - Terminal output can differ with the macOS version, the terminal application,
   and locale settings, especially for messages that are translated.
 

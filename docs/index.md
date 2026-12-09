@@ -1,6 +1,6 @@
 # Alphabetical index
 
-Every finished page, A to Z, with a one line description. The
+Every page, A to Z, with a one line description. The
 [table of contents](../README.md) groups the same pages by category, and each
 category index has the pages in reading order.
 
@@ -17,6 +17,7 @@ category index has the pages in reading order.
 - [chgrp](02-files/chgrp.md): Change the group, usually to share a folder.
 - [chmod](02-files/chmod.md): Read and change permission bits, and where ACLs fit in.
 - [chown](02-files/chown.md): Change the owner, usually after a restore.
+- [Conditionals](14-scripting/conditionals.md): `if`, `test`, `[ ]`, `[[ ]]` and `case` in a script.
 - [codesign](11-security/codesign.md): Read and verify a code signature, and sign a program you built.
 - [cp](02-files/cp.md): Copy files and directories, keep metadata, clone files on APFS.
 - [csrutil](11-security/csrutil.md): The System Integrity Protection status, and the Recovery only switch.
@@ -32,11 +33,27 @@ category index has the pages in reading order.
 - [ditto](12-archives/ditto.md): Copy trees and make or unpack Finder style zip archives.
 - [du](07-disk/du.md): The space a directory or a file tree is using.
 - [env](05-system/env.md): Print the environment or run a command with changes.
+- [Exit codes](14-scripting/exit-codes.md): What a script returns, and what the number means.
 - [environment variables and PATH](10-shell/environment-and-path.md): Shell variables, exported variables, and the search path.
 - [fg and bg](05-system/fg-bg.md): Move jobs between the foreground and the background.
 - [file](01-navigation/file.md): Guess a file's type from its contents.
 - [find](04-search/find.md): Files selected by name, type, size, age or permission
+- [Functions](14-scripting/functions.md): Small named blocks with arguments, a local scope and a status.
 - [Gatekeeper and quarantine](11-security/gatekeeper-and-quarantine.md): The first run check on downloaded software, and the flag that starts it.
+- [git add](13-git/add.md): Put changes into the next commit, a file or a hunk at a time.
+- [git branch](13-git/branch.md): List, create, rename and delete branches.
+- [git clone](13-git/clone.md): Copy a repository with its history into a folder you choose.
+- [git commit](13-git/commit.md): Record the staged changes with a message, and amend the last one.
+- [git diff](13-git/diff.md): Read the changes themselves, before and after staging.
+- [git fetch and git pull](13-git/fetch-and-pull.md): Read from a remote, then decide whether to merge.
+- [git init](13-git/init.md): Turn a folder into a repository, and set the name and email a commit needs.
+- [git log](13-git/log.md): Read the history, and find the commit that changed a line.
+- [git merge](13-git/merge.md): Bring one branch into another, and resolve a conflict.
+- [git push](13-git/push.md): Send your commits to a remote, and why a force push is a last resort.
+- [git remote](13-git/remote.md): The short names for other copies of the repository, and the first setup.
+- [git stash](13-git/stash.md): Set changes aside for a moment without committing them.
+- [git status](13-git/status.md): What is changed, what is staged, and what Git is ignoring.
+- [git switch, git restore and git checkout](13-git/switch-and-checkout.md): Move between branches, put a file back, and the older checkout form.
 - [grep](04-search/grep.md): Lines that match a pattern, in one file or a whole tree
 - [gzip](12-archives/gzip.md): Compress one file with gzip, and test or unpack a `.gz` file.
 - [hdiutil](07-disk/hdiutil.md): Create, attach, convert and detach disk images.
@@ -54,6 +71,7 @@ category index has the pages in reading order.
 - [launchctl](05-system/launchctl.md): Load, inspect and stop the services launchd manages.
 - [less](03-text/less.md): Read a file one screen at a time, with search and follow mode.
 - [ln](02-files/ln.md): Hard links and symbolic links, and when each one makes sense.
+- [Loops](14-scripting/loops.md): `for`, `while`, `until`, `read`, and the subshell trap in a pipeline.
 - [lsof](06-networking/lsof.md): The process behind an open socket or file.
 - [ls](01-navigation/ls.md): List a directory, including hidden files and macOS metadata.
 - [man](04-search/man.md): Reading the reference for the version you actually have
@@ -87,6 +105,7 @@ category index has the pages in reading order.
 - [ps](05-system/ps.md): A snapshot of the process table, with columns you choose.
 - [pushd, popd and dirs](01-navigation/pushd-popd-dirs.md): Keep a stack of directories and move through it.
 - [pwd](01-navigation/pwd.md): Print the current directory, logically and physically.
+- [Reading input](14-scripting/reading-input.md): `read`, prompts, silent input, and reading a file line by line.
 - [python3 -m venv](08-packages/python3-venv.md): Make an isolated Python environment for one project.
 - [qlmanage](09-macos-tools/qlmanage.md): A Quick Look preview or thumbnail from the shell.
 - [quoting and escaping](10-shell/quoting-and-escaping.md): Single quotes, double quotes, backslashes and the splitting rules.
@@ -99,11 +118,13 @@ category index has the pages in reading order.
 - [scp](06-networking/scp.md): Copy files over SSH.
 - [security](09-macos-tools/security.md): Keychain and certificate lookups, without printing secrets.
 - [screencapture](09-macos-tools/screencapture.md): Capture the screen, a window or a selection.
+- [Script arguments and getopts](14-scripting/arguments-and-getopts.md): `$0`, `$1` to `$9`, `$#`, `"$@"`, `shift` and `getopts`.
 - [scutil](06-networking/scutil.md): Computer name, DNS, proxies and reachability.
 - [sed](03-text/sed.md): Substitute, delete and print lines in a stream.
 - [setuid and sticky bits](11-security/setuid-and-sticky-bits.md): The bits that change who a program runs as, and who may delete a file.
 - [sftp](06-networking/sftp.md): Copy files over SSH with a prompt or a batch file.
 - [shasum](12-archives/shasum.md): SHA-256 and other digests, and checking a file against a published value.
+- [The shebang line](14-scripting/shebang.md): Why `#!/bin/zsh` or `#!/bin/bash` matters, and the errors that come from the wrong one.
 - [shell startup files](10-shell/startup-files.md): .zshrc, .zprofile, .bash_profile and the order they load in.
 - [sips](09-macos-tools/sips.md): Read and change the size, format and rotation of images.
 - [softwareupdate](09-macos-tools/softwareupdate.md): List and install macOS updates.
@@ -112,6 +133,7 @@ category index has the pages in reading order.
 - [ssh](06-networking/ssh.md): An encrypted shell on a remote host.
 - [ssh keys](11-security/ssh-keys.md): Make a key with a passphrase, set its modes, install the public half, and use the agent.
 - [stat](01-navigation/stat.md): Read size, times, permissions and owner in a scriptable form.
+- [Strict mode](14-scripting/strict-mode.md): `set -euo pipefail`, what each setting catches, and what it misses.
 - [sudo](11-security/sudo.md): Run one command as root, and what that power can break.
 - [sw_vers](05-system/sw_vers.md): The macOS product version and build.
 - [system_profiler](05-system/system_profiler.md): The hardware and software configuration.
@@ -132,7 +154,9 @@ category index has the pages in reading order.
 - [uname](05-system/uname.md): The kernel name, release and architecture.
 - [uniq](03-text/uniq.md): Collapse and count adjacent repeated lines.
 - [unzip](12-archives/unzip.md): List, test and extract a zip archive, in a fresh directory.
+- [Undoing changes in Git](13-git/undoing-changes.md): Restore, reset, revert and reflog, and which of them loses work.
 - [uptime](05-system/uptime.md): How long the machine has run, and the load averages.
+- [Variables and quoting](14-scripting/variables-and-quoting.md): Assignment, quotes, `$name`, `${name}`, arrays and `export`.
 - [vim](03-text/vim.md): Edit a file with the modal editor that ships with macOS.
 - [wc](03-text/wc.md): Count lines, words, characters and bytes.
 - [what a shell is and how zsh differs from bash on macOS](10-shell/what-a-shell-is.md): Builtins, external programs, login shells and the zsh defaults.
@@ -140,6 +164,7 @@ category index has the pages in reading order.
 - [which](04-search/which.md): The first program with that name in your `PATH`
 - [whoami](05-system/whoami.md): The user name the current process runs as.
 - [whois](06-networking/whois.md): The registration record behind a domain or an address.
+- [Writing and debugging a small script](14-scripting/writing-and-debugging.md): Build one script end to end, then check it with shellcheck, `bash -n` and `set -x`.
 - [xargs](04-search/xargs.md): Turning a list of paths into arguments for another command
 - [xattr](02-files/xattr.md): Read and write extended attributes, including quarantine.
 - [xcode-select](08-packages/xcode-select.md): Choose the developer directory and install the command line tools.
