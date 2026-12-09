@@ -105,11 +105,19 @@ correcting.
 | [ssh keys](11-security/ssh-keys.md) | A key with a passphrase, `ssh-copy-id` to a real server, and the keychain agent | Needs a passphrase prompt, a remote account and a signed in keychain |
 | [tar](12-archives/tar.md), [zip](12-archives/zip.md), [unzip](12-archives/unzip.md), [gzip](12-archives/gzip.md), [bzip2](12-archives/bzip2.md), [ditto](12-archives/ditto.md) | Round tripping an archive made with Finder, including the metadata and the `._` files | The archive contents and metadata come from real files |
 | [shasum](12-archives/shasum.md), [md5](12-archives/md5.md) | Comparing a real download with a value a vendor published | Depends on the vendor page and on a real download |
-
-## Checks for categories 13 and 14
-
-Git and scripting have no pages yet, so there is nothing to list here. When
-those categories are written, their manual checks join the table above.
+| [git init](13-git/init.md), [git clone](13-git/clone.md), [git remote](13-git/remote.md) | Cloning and pushing over HTTPS with a personal access token, and the `osxkeychain` helper storing it | Needs a real remote account, a credential prompt and the login keychain |
+| [git fetch and git pull](13-git/fetch-and-pull.md), [git push](13-git/push.md) | A push to a real remote, the non-fast-forward rejection, and `--force-with-lease` on a branch a second account also uses | Needs a real remote and a second account |
+| [git status](13-git/status.md) | How a case only rename appears on a default APFS volume | Depends on the case sensitivity of the volume |
+| [git add](13-git/add.md) | The prompts of `git add -p` | Needs a person to answer them |
+| [git switch, git restore and git checkout](13-git/switch-and-checkout.md) | `git switch --discard-changes` on a file with real edits, and the detached HEAD warning | Throws uncommitted work away, and needs a person to read the output |
+| [Undoing changes in Git](13-git/undoing-changes.md) | `git reset --hard`, `git clean -f` and the reflog after a dropped commit | The point of the check is the loss of work, so it must not run unattended |
+| [git merge](13-git/merge.md) | A conflict resolved in a real editor, and `git mergetool` with a configured tool | Needs an interactive editor |
+| [The shebang line](14-scripting/shebang.md) | That `./script.sh` runs under `/bin/zsh` and under `/bin/bash`, and the message after a CRLF checkout | Needs the macOS shells and the default file system |
+| [Variables and quoting](14-scripting/variables-and-quoting.md), [Loops](14-scripting/loops.md), [Functions](14-scripting/functions.md) | The zsh behaviour shown beside the bash one, including arrays and the loop on the right of a pipe | zsh 5.9 is not installed in this environment |
+| [Script arguments and getopts](14-scripting/arguments-and-getopts.md), [Exit codes](14-scripting/exit-codes.md) | The zsh `getopts` defaults, and the code a signal leaves in a real Terminal window | zsh and real signals are not available in this environment |
+| [Strict mode](14-scripting/strict-mode.md) | That `set -euo pipefail` behaves as the page shows in zsh 5.9, and that `pipefail` exists in `/bin/sh` | zsh is not installed, and the `/bin/sh` behaviour is release dependent |
+| [Reading input](14-scripting/reading-input.md) | `read -s`, `read -p` and the zsh prompt form in a real Terminal window | Needs an interactive terminal |
+| [Writing and debugging a small script](14-scripting/writing-and-debugging.md) | `brew install shellcheck`, and the output of shellcheck on macOS | Homebrew and a network are not part of a build machine |
 
 ## Reporting a failed manual check
 
