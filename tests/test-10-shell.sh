@@ -171,6 +171,14 @@ fi
 skip "the startup file order in a real login shell (needs macOS, checked by hand)"
 
 # job control and background processes
+#
+# Turn job control on for this part. Without it a background job shares the
+# process group of this script, so `kill %1` would signal the script as well,
+# the TERM trap in helpers.sh would run, and `wait` would report the wrong
+# status. With job control on, each background job gets its own process group
+# and a job spec reaches that job only.
+set -m
+
 sleep 30 &
 first=$!
 jobs -p > joblist.txt
