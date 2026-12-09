@@ -33,7 +33,7 @@ which is why `find` expressions read backwards to many people at first.
 | `-user name` | Match the owner. |
 | `-print` | Print the path, followed by a newline. This is the default. |
 | `-print0` | Print the path followed by a null byte, for safe piping into `xargs -0`. |
-| `-exec cmd {} \\;` | Run a command once per file. |
+| `-exec cmd {} \;` | Run a command once per file. |
 | `-exec cmd {} +` | Run a command with as many files at a time as fit, which is much faster. |
 | `-delete` | Delete each match. Destructive, see the warnings below. |
 | `-prune` | Do not descend into a matching directory. |
@@ -90,7 +90,7 @@ find . -name '*.txt' -exec wc -l {} +
 ```
 
 `{}` is replaced by the matching paths and `+` batches them, so `wc` gets many
-files in one call and prints a total. Use `\\;` instead of `+` when the command
+files in one call and prints a total. Use `\;` instead of `+` when the command
 takes exactly one file, such as `basename`.
 
 ### 6. Find files newer than a reference file
@@ -117,7 +117,7 @@ otherwise print JavaScript files. The `-print` at the end is needed because the
 
 ```sh
 cd "$(mktemp -d)"
-printf 'x\\n' > one.tmp
+printf 'x\n' > one.tmp
 find . -name '*.tmp' -print
 find . -name '*.tmp' -delete
 ```
@@ -173,7 +173,7 @@ The shell only matters for the expression's quoting.
 - A `-prune` branch that is missing `-print` silently prints nothing, which looks
   like `find` is broken. The `-o` expression in the example above is the pattern
   to copy.
-- `find . -exec cmd {} \\;` starts one process per file. On a big tree it is slow;
+- `find . -exec cmd {} \;` starts one process per file. On a big tree it is slow;
   `+` is usually what you want.
 - Deleting with `-delete` on a network volume or an external disk still deletes
   for real. Keep the first run to a temporary directory.
