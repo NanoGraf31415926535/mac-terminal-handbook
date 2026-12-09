@@ -19,7 +19,7 @@ tmutil verb [arguments]
 change a backup, a destination or an exclusion need `sudo` or an administrator
 account, and the ones that delete are not reversible.
 
-## Common verbs and options
+## Common flags and options
 
 | Verb | What it does |
 | --- | --- |

@@ -20,7 +20,7 @@ A disk image is a file that behaves like a disk. When it is attached, macOS
 mounts the file system inside it at `/Volumes/Name` and everything that works
 on a real volume works there. Most installers on macOS are disk images.
 
-## Common verbs and options
+## Common flags and options
 
 | Verb or option | What it does |
 | --- | --- |

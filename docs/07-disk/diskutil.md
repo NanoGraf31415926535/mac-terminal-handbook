@@ -19,7 +19,7 @@ verb takes a device such as `disk4` or `disk4s1`, a mount point, or a volume
 name, and applies to that one item only. With no device, the verb either lists
 or fails.
 
-## Common verbs and options
+## Common flags and options
 
 | Verb or option | What it does |
 | --- | --- |
