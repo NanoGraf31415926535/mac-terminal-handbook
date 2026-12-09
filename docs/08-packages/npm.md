@@ -18,7 +18,7 @@ npm install -g package
 With no package name, `npm install` reads `package.json` in the current
 directory and installs what it lists. That is the form a project expects.
 
-## Common commands and options
+## Common flags and options
 
 | Command or option | What it does |
 | --- | --- |

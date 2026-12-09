@@ -21,7 +21,7 @@ A formula is a recipe for software built from source or poured from a bottle
 (a prebuilt binary). A cask is a recipe for a macOS application that Homebrew
 downloads and installs into `/Applications`.
 
-## Common commands and options
+## Common flags and options
 
 | Command | What it does |
 | --- | --- |

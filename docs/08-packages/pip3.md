@@ -18,7 +18,7 @@ pip3 install -r requirements.txt
 with several Pythons, the safer form is `python3 -m pip`, because it always
 uses the interpreter you named.
 
-## Common commands and options
+## Common flags and options
 
 | Command or option | What it does |
 | --- | --- |
